@@ -1,21 +1,32 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import Background from './components/Background';
-import DesktopDock from './components/DesktopDock';
 import TopHud from './components/TopHud';
 import ModeSelector from './components/ModeSelector';
 import InspectorPanel from './components/InspectorPanel';
+import AsciiOwl from './components/AsciiOwl';
 import HintBar from './components/HintBar';
-import PixelCat from './components/PixelCat';
 import SectionModal from './components/SectionModal';
 import ContactModal from './components/ContactModal';
 import Lightbox from './components/Lightbox';
+import PixelConfetti from './components/PixelConfetti';
 import SoftwareView from './components/SoftwareView';
 import PhotographyView from './components/PhotographyView';
 import GameJamView from './components/GameJamView';
 import LoungeView from './components/LoungeView';
-import { modes, profile, lounge } from './data/portfolioData';
+import { modes, profile } from './data/portfolioData';
+import { useEasterEggs } from './hooks/useEasterEggs';
 import { isSoundEnabled, playSound, setSoundEnabled } from './utils/soundEffects';
+
+const CRT_KEY = 'portfolio:crt';
+
+function loadCrt() {
+  try {
+    return localStorage.getItem(CRT_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
 
 // Mod id'si → bölüm bileşeni
 const VIEWS = {
@@ -25,24 +36,17 @@ const VIEWS = {
   lounge: LoungeView,
 };
 
-function initials(name) {
-  return name
-    .split(' ')
-    .map((p) => p[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
-
 export default function App() {
   const [selected, setSelected] = useState(0);
   const [openIndex, setOpenIndex] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [lightbox, setLightbox] = useState(null); // { images, index, dir }
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
-  const [crtOn, setCrtOn] = useState(true);
-  const [catSpot, setCatSpot] = useState('player'); // 'player' | 'inspector'
+  const [crtOn, setCrtOn] = useState(loadCrt);
+  const [eggsOpen, setEggsOpen] = useState(false);
   const cardRefs = useRef([]);
+
+  const { found, total, eggsList, toast, konamiActive, unlockEgg } = useEasterEggs();
 
   const select = useCallback(
     (i) => {
@@ -54,6 +58,7 @@ export default function App() {
   );
 
   const openSection = useCallback((i) => {
+    setEggsOpen(false);
     setSelected(i);
     setOpenIndex(i);
     playSound('open');
@@ -91,17 +96,23 @@ export default function App() {
   }, []);
 
   const toggleCrt = useCallback(() => {
-    setCrtOn((v) => !v);
+    const next = !crtOn;
+    setCrtOn(next);
+    try {
+      localStorage.setItem(CRT_KEY, next ? 'on' : 'off');
+    } catch {
+      /* gizli sekme vb. */
+    }
+    playSound('click');
+  }, [crtOn]);
+
+  const toggleEggs = useCallback(() => {
+    setEggsOpen((o) => !o);
     playSound('click');
   }, []);
 
-  const handlePetCat = useCallback((mood) => {
-    if (mood === 'awake') {
-      setCatSpot((spot) => (spot === 'player' ? 'inspector' : 'player'));
-    }
-  }, []);
-
   const openContact = useCallback(() => {
+    setEggsOpen(false);
     setContactOpen(true);
     playSound('open');
   }, []);
@@ -112,7 +123,7 @@ export default function App() {
   }, []);
 
   /* ---------------- Global klavye kontrolleri ----------------
-   * Öncelik sırası: Lightbox → İletişim modalı → Açık bölüm → Lobi */
+   * Öncelik sırası: Lightbox → İletişim modalı → Açık bölüm → Başarımlar çekmecesi → Lobi */
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -131,8 +142,12 @@ export default function App() {
         if (e.key === 'Escape') closeSection();
         return;
       }
+      if (eggsOpen && e.key === 'Escape') {
+        setEggsOpen(false);
+        playSound('back');
+        return;
+      }
 
-      // Lobi
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         const delta = e.key === 'ArrowDown' ? 1 : -1;
@@ -153,7 +168,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox, contactOpen, openIndex, selected, select, openSection, closeSection, closeContact, closeLightbox, stepLightbox]);
+  }, [lightbox, contactOpen, openIndex, eggsOpen, selected, select, openSection, closeSection, closeContact, closeLightbox, stepLightbox]);
 
   const overlayOpen = openIndex !== null || contactOpen || !!lightbox;
   useEffect(() => {
@@ -164,110 +179,65 @@ export default function App() {
   const openMode = openIndex !== null ? modes[openIndex] : null;
   const OpenView = openMode ? VIEWS[openMode.id] : null;
   const hintContext = lightbox ? 'lightbox' : openIndex !== null || contactOpen ? 'section' : 'lobby';
-  const activeTaskLabel = openMode ? openMode.title : 'Burak’s Room';
 
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden">
       <Background crtOn={crtOn} />
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row" inert={overlayOpen || undefined}>
-        {/* Sol masaüstü simge çubuğu (mobilde üst şerit) */}
-        <DesktopDock modes={modes} openIndex={openIndex} onHome={closeSection} onOpen={openSection} />
-
-        {/* Sağ ana masaüstü alanı */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <TopHud activeModeId={openMode?.id} soundOn={soundOn} onToggleSound={toggleSound} onContact={openContact} />
-
-          <main className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 pb-3 pt-6 sm:px-5 lg:overflow-hidden lg:pb-3 lg:pt-5 [@media(min-height:820px)]:pb-5 [@media(min-height:820px)]:pt-7">
-            <div className="mx-auto grid h-full max-w-[1340px] gap-4 lg:grid-cols-[minmax(0,4.6fr)_minmax(0,7.4fr)] lg:gap-5 [@media(min-height:820px)]:gap-6">
-              {/* Sol sütun: PLAYER 1 mini penceresi + Mod Seçimi penceresi */}
-              <section
-                className="flex min-h-0 min-w-0 flex-col gap-3 lg:justify-center lg:overflow-y-auto lg:overflow-x-hidden [@media(min-height:820px)]:gap-4"
-                aria-label="Oyuncu kartı ve mod seçimi"
-              >
-                {/* PLAYER 1 mini kartı */}
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="pwin relative shrink-0"
-                >
-                  {catSpot === 'player' && (
-                    <div className="absolute -top-[27px] right-6 z-20 hidden sm:block">
-                      <PixelCat onPet={handlePetCat} />
-                    </div>
-                  )}
-                  <div className="pwin-bar py-1">
-                    <span className="pwin-title text-[12px]">
-                      <span className="inline-block size-2 bg-magenta" aria-hidden="true" />
-                      PLAYER 1
-                    </span>
-                    <span className="font-mono text-[10px] text-gold">@{profile.gamertag}</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-2.5 sm:p-3 [@media(min-height:820px)]:p-3.5">
-                    <div className="grid size-11 shrink-0 place-items-center overflow-hidden border-2 border-pxshadow bg-gradient-to-br from-neon to-magenta font-display text-sm font-bold text-white shadow-[2px_2px_0_#070410] [@media(min-height:820px)]:size-14 [@media(min-height:820px)]:text-base">
-                      {profile.avatar ? (
-                        <img src={profile.avatar} alt={profile.name} className="h-full w-full object-cover" />
-                      ) : (
-                        initials(profile.name)
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-display text-sm font-bold text-ink [@media(min-height:820px)]:text-base">
-                        {profile.role}
-                      </p>
-                      <p className="truncate font-sans text-xs text-mute">
-                        mood: <span className="text-ink/85">{profile.mood}</span>
-                      </p>
-                      <p className="mt-1 hidden truncate font-mono text-[10px] text-ice/90 [@media(min-height:820px)]:block">
-                        equipped: {lounge.equipped.slice(0, 2).map((e) => e.item).join(' · ')}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <ModeSelector modes={modes} selected={selected} onSelect={select} onOpen={openSection} cardRefs={cardRefs} />
-              </section>
-
-              {/* Sağ sütun: Inspector penceresi (masaüstü) */}
-              <div className="hidden min-h-0 lg:block">
-                <motion.div
-                  initial={{ opacity: 0, x: 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="h-full"
-                >
-                  <InspectorPanel
-                    mode={mode}
-                    index={selected}
-                    total={modes.length}
-                    onOpen={openSection}
-                    showCat={catSpot === 'inspector'}
-                    onPetCat={handlePetCat}
-                  />
-                </motion.div>
-              </div>
-            </div>
-          </main>
-        </div>
-      </div>
-
-      {/* Kalıcı retro görev çubuğu */}
-      <div inert={overlayOpen || undefined}>
-        <HintBar
-          context={hintContext}
-          activeLabel={activeTaskLabel}
+      <div className="flex min-h-0 flex-1 flex-col" inert={overlayOpen || undefined}>
+        <TopHud
+          soundOn={soundOn}
+          onToggleSound={toggleSound}
           crtOn={crtOn}
           onToggleCrt={toggleCrt}
-          onHome={closeSection}
+          onContact={openContact}
+        />
+
+        <main className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 lg:overflow-hidden lg:py-5">
+          <div className="mx-auto grid min-h-full max-w-[1120px] items-start gap-6 lg:h-full lg:grid-cols-[minmax(0,4.2fr)_minmax(0,5.8fr)] lg:items-center lg:gap-8">
+            <section className="flex min-w-0 flex-col gap-3" aria-label="Bölüm seçimi">
+              <p className="px-1 font-sans text-xs leading-relaxed text-mute sm:text-sm">
+                {profile.role}. {profile.availability}.
+              </p>
+              <ModeSelector
+                modes={modes}
+                selected={selected}
+                onSelect={select}
+                onOpen={openSection}
+                cardRefs={cardRefs}
+              />
+              <AsciiOwl
+                konamiActive={konamiActive}
+                isBestFriend={found.includes('owl')}
+                onUnlockEgg={unlockEgg}
+              />
+            </section>
+
+            <div className="hidden min-h-0 max-h-full lg:block">
+              <InspectorPanel mode={mode} index={selected} onOpen={openSection} />
+            </div>
+          </div>
+        </main>
+
+        <HintBar
+          context={hintContext}
+          eggsFound={found}
+          eggsTotal={total}
+          eggsList={eggsList}
+          eggsOpen={eggsOpen}
+          onToggleEggs={toggleEggs}
         />
       </div>
 
-      {/* Katmanlar */}
       <AnimatePresence>
         {openMode && (
           <SectionModal key={openMode.id} mode={openMode} onClose={closeSection}>
-            <OpenView onOpenLightbox={openLightbox} />
+            <OpenView
+              onOpenLightbox={openLightbox}
+              onUnlockEgg={unlockEgg}
+              eggsFound={found.length}
+              eggsTotal={total}
+            />
           </SectionModal>
         )}
       </AnimatePresence>
@@ -286,6 +256,8 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+
+      <PixelConfetti konamiActive={konamiActive} toast={toast} />
     </div>
   );
 }

@@ -1,26 +1,35 @@
-import { motion } from 'framer-motion';
-import { ModePixelIcon } from './PixelIcons';
+import DynamicIcon from './DynamicIcon';
+import { icons } from '../utils/icons';
 
-/** Sol sütundaki retro OS "Mod Seçimi" penceresi (4 seçilebilir slot). */
+const { Terminal, Star, ChevronRight } = icons;
+
+const ACCENT_ICON = {
+  ice: 'text-ice border-ice/45',
+  rose: 'text-rose border-rose/45',
+  gold: 'text-gold border-gold/45',
+  mint: 'text-mint border-mint/45',
+};
+
+const ACCENT_IDLE = 'text-mute border-border group-hover:text-ink group-hover:border-border';
+
+/** Sol sütun: retro konsol mod seçim penceresi. */
 export default function ModeSelector({ modes, selected, onSelect, onOpen, cardRefs }) {
   return (
-    <div className="pwin flex flex-col">
-      <div className="pwin-bar">
-        <span className="pwin-title">
-          <span className="inline-block size-2 bg-ice" aria-hidden="true" />
-          Mod Seçimi // {modes.length} Bölüm
+    <div className="console-panel overflow-hidden">
+      <div className="console-bar">
+        <span className="flex items-center gap-1.5 text-ink/85">
+          <Terminal size={12} className="text-neon-ink" />
+          MOD SEÇİMİ // 0{modes.length}
         </span>
-        <span className="flex gap-1" aria-hidden="true">
-          <span className="pwin-nub">_</span>
-          <span className="pwin-nub">□</span>
-        </span>
+        <span className="font-mono text-[11px] text-mute">P1</span>
       </div>
 
-      <div className="flex flex-col gap-2 p-2.5 sm:p-3" role="listbox" aria-label="Bölümler">
+      <div className="divide-y divide-border/70 p-1.5" role="listbox" aria-label="Bölümler">
         {modes.map((mode, i) => {
           const active = i === selected;
+          const accent = mode.accent || 'ice';
           return (
-            <motion.button
+            <button
               key={mode.id}
               id={`mode-card-${mode.id}`}
               ref={(el) => (cardRefs.current[i] = el)}
@@ -31,56 +40,63 @@ export default function ModeSelector({ modes, selected, onSelect, onOpen, cardRe
               onMouseEnter={() => onSelect(i)}
               onFocus={() => onSelect(i)}
               onClick={() => onOpen(i)}
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.06 * i + 0.05, duration: 0.25, ease: 'easeOut' }}
-              className={`group relative flex w-full items-center gap-3 border-2 px-3 py-2.5 text-left outline-none transition-colors duration-100 sm:gap-3.5 sm:px-3.5 [@media(min-height:820px)]:py-3.5 ${
+              className={`group flex w-full items-start gap-3 border-2 px-3 py-2.5 text-left outline-none transition-colors duration-100 ${
                 active
-                  ? 'border-ice bg-panel-hi/95 shadow-[inset_0_0_16px_rgb(168_85_247/0.22),2px_2px_0_#070410]'
-                  : 'border-pxshadow bg-deep/75 hover:border-neon/70 hover:bg-panel-hi/55'
+                  ? 'border-neon-ink/70 bg-panel-hi'
+                  : 'border-transparent bg-transparent hover:border-border hover:bg-panel/80'
               }`}
             >
-              {/* Seçim oku */}
               <span
                 aria-hidden="true"
-                className={`w-3 shrink-0 font-retro text-xl leading-none transition-opacity ${
-                  active ? 'text-ice opacity-100' : 'text-mute opacity-0 group-hover:opacity-60'
+                className={`mt-2.5 hidden w-3 shrink-0 font-mono text-[11px] leading-none text-gold lg:inline-block ${
+                  active ? 'animate-pixel-blink opacity-100' : 'opacity-0'
                 }`}
               >
                 ▶
               </span>
 
               <span
-                className={`grid size-10 shrink-0 place-items-center border-2 border-pxshadow transition-transform duration-100 [@media(min-height:820px)]:size-11 ${
-                  active ? 'bg-panel text-ink -translate-y-0.5' : 'bg-void/60'
+                className={`grid size-9 shrink-0 place-items-center border bg-deep transition-colors ${
+                  active ? `${ACCENT_ICON[accent]} animate-pixel-hop` : ACCENT_IDLE
                 }`}
               >
-                <ModePixelIcon id={mode.id} size={28} />
+                <DynamicIcon name={mode.icon} size={18} />
               </span>
 
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className={`font-retro text-base leading-none ${active ? 'text-ice' : 'text-mute'}`}>
-                    {mode.code} //
-                  </span>
-                  {mode.badge && (
-                    <span className="border border-gold/60 bg-gold/15 px-1.5 py-px font-mono text-[9px] font-semibold tracking-wider text-gold">
-                      ★ {mode.badge}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`truncate font-display text-[15px] font-bold leading-snug ${
+                        active ? 'text-ink' : 'text-ink/85 group-hover:text-ink'
+                      }`}
+                    >
+                      {mode.title}
                     </span>
-                  )}
+                    {mode.badge && (
+                      <span className="inline-flex shrink-0 items-center gap-1 border border-gold/50 bg-deep px-1.5 py-0.5 font-mono text-[11px] leading-none text-gold">
+                        <Star size={10} />
+                        <span className="hidden sm:inline">Öne çıkan</span>
+                      </span>
+                    )}
+                  </div>
+                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-mute">
+                    {mode.code}
+                  </span>
                 </div>
-                <h3
-                  className={`mt-0.5 truncate font-display text-[15px] font-bold leading-snug [@media(min-height:820px)]:text-base ${
-                    active ? 'text-ink' : 'text-ink/85 group-hover:text-ink'
-                  }`}
-                >
-                  {mode.title}
-                </h3>
-                <p className="truncate font-sans text-xs text-mute">{mode.tagline}</p>
-                {/* Mobilde Inspector gizli olduğundan kısa özet kartta görünür */}
-                <p className="mt-1.5 font-sans text-[13px] leading-snug text-ink/80 lg:hidden">{mode.summary}</p>
+                <p className="mt-0.5 font-sans text-xs text-mute sm:text-[13px]">{mode.tagline}</p>
+                <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-ink/75 lg:hidden">
+                  {mode.summary}
+                </p>
               </div>
-            </motion.button>
+
+              <ChevronRight
+                size={16}
+                className={`mt-2.5 shrink-0 transition-opacity ${
+                  active ? 'text-neon-ink opacity-100' : 'text-mute opacity-0 group-hover:opacity-60'
+                }`}
+              />
+            </button>
           );
         })}
       </div>

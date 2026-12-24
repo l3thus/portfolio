@@ -1,9 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
-import { ModePixelIcon } from './PixelIcons';
+import DynamicIcon from './DynamicIcon';
+import { icons } from '../utils/icons';
 
-/** Bir mod açıldığında masaüstü üzerinde açılan retro OS pencere kabuğu. */
+const { ArrowLeft } = icons;
+
+const ACCENT_TEXT = {
+  ice: 'text-ice',
+  rose: 'text-rose',
+  gold: 'text-gold',
+  mint: 'text-mint',
+};
+
+/** Bir bölüm açıldığında açılan retro konsol penceresi. */
 export default function SectionModal({ mode, onClose, children }) {
   const dialogRef = useRef(null);
 
@@ -12,9 +21,11 @@ export default function SectionModal({ mode, onClose, children }) {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  const accentClass = ACCENT_TEXT[mode.accent] || 'text-neon-ink';
+
   return (
     <motion.div
-      className="fixed inset-0 z-40 flex items-stretch justify-center bg-void/72 p-0 backdrop-blur-[2px] sm:p-4 lg:p-6"
+      className="fixed inset-0 z-40 flex items-stretch justify-center bg-void/80 p-0 backdrop-blur-[2px] sm:p-5 lg:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -27,45 +38,38 @@ export default function SectionModal({ mode, onClose, children }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="section-title"
-        className="pwin flex w-full max-w-6xl flex-col overflow-hidden outline-none"
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.97, y: 8 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
+        className="console-panel flex w-full max-w-5xl flex-col overflow-hidden outline-none"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 8 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
       >
-        {/* Pencere başlık çubuğu */}
-        <header className="pwin-bar gap-3 px-3 py-2 sm:px-4 sm:py-2.5">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <header className="flex items-center justify-between gap-4 border-b-2 border-border bg-deep/95 px-4 py-3 sm:px-6 sm:py-3.5">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               id="section-back"
               type="button"
               onClick={onClose}
-              className="hud-btn shrink-0 bg-ink text-void hover:bg-ice hover:text-void"
+              className="btn-quiet shrink-0"
               aria-label="Lobiye dön"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={15} />
               <span className="hidden sm:inline">Lobi</span>
-              <kbd className="kbd hidden border-pxshadow/30 bg-void/10 text-void sm:inline-flex">ESC</kbd>
             </button>
-            <ModePixelIcon id={mode.id} size={22} className="hidden shrink-0 sm:block" />
+            <DynamicIcon name={mode.icon} size={18} className={`hidden sm:block ${accentClass}`} />
             <div className="min-w-0">
-              <p className="truncate font-mono text-[10px] tracking-wider text-ice">
-                MOD {mode.code} // {mode.tagline}
-              </p>
-              <h2 id="section-title" className="truncate font-display text-base font-bold leading-tight text-ink sm:text-xl">
+              <span className="hidden font-mono text-[11px] uppercase text-mute sm:block">
+                SLOT {mode.code}
+              </span>
+              <h2 id="section-title" className="truncate font-display text-lg font-bold leading-tight text-ink sm:text-xl">
                 {mode.title}
               </h2>
             </div>
           </div>
-          <span className="hidden shrink-0 gap-1 sm:flex" aria-hidden="true">
-            <span className="pwin-nub">_</span>
-            <span className="pwin-nub">□</span>
-            <span className="pwin-nub">×</span>
-          </span>
+          <kbd className="kbd hidden sm:inline-flex">Esc</kbd>
         </header>
 
-        {/* İçerik */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-panel/95 px-4 py-5 sm:px-7 sm:py-7">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-panel px-5 py-6 sm:px-8 sm:py-8">
           {children}
         </div>
       </motion.section>

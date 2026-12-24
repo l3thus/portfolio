@@ -2,7 +2,7 @@
 
 /* =============================================================================
  *  MONOCRAFT (Minecraft tarzı açık kaynak piksel font — SIL OFL 1.1)
- *  size-adjust ile önceki Pixelify Sans / VT323 ölçüleri korunur.
+ *  size-adjust ile boyutlar korunur; ligatürler // gibi işaretler için kapalı.
  * ========================================================================== */
 @font-face {
   font-family: "Monocraft";
@@ -30,47 +30,30 @@
 }
 
 /* =============================================================================
- *  TASARIM SİSTEMİ — 16-bit alacakaranlık retro OS masaüstü & RPG odası
- *  Palet, Minecraft tarzı piksel fontlar, özel piksel imleç ve pencere stilleri.
+ *  TASARIM SİSTEMİ — Sade, sakin gece-moru piksel portfolyo
  * ========================================================================== */
 @theme {
-  --color-void: #0d081c;        /* alacakaranlık gece */
-  --color-deep: #150e2b;        /* gömme yüzey, görev çubuğu, boş barlar */
-  --color-panel: #1e153b;       /* retro OS pencere gövdesi */
-  --color-panel-hi: #302259;    /* başlık çubuğu, kenarlık, aktif sekme */
-  --color-neon: #a855f7;        /* neon mor */
-  --color-magenta: #e879f9;     /* yumuşak macenta vurgu & ışıma */
-  --color-ice: #67e8f9;         /* nane-camgöbeği aktif / link / DOS vurgusu */
-  --color-gold: #fbbf24;        /* sıcak RPG altın (ödül, seviye, yıldız) */
-  --color-coral: #fb7185;       /* mercan nokta, başlık noktası, raptiye */
-  --color-ink: #f6f1e7;         /* sıcak krem ana metin */
-  --color-mute: #b6a9ce;        /* yumuşak lavanta ikincil metin */
-  --color-pxshadow: #070410;    /* sert piksel gölge tabanı */
+  --color-void: #0b0816;        /* derin gece zemini */
+  --color-deep: #110d1f;        /* gömme / ikincil yüzey */
+  --color-panel: #171229;       /* ana sakin mat panel */
+  --color-panel-hi: #221b3b;    /* hover / aktif yüzey */
+  --color-border: #2f264f;      /* ince ayırıcı kenarlık */
+  --color-neon: #6d28d9;        /* sakin derin mor vurgu (beyaz metinle >=6.5:1 kontrast) */
+  --color-neon-hi: #7c3aed;     /* buton hover moru (>=5.7:1 kontrast) */
+  --color-neon-ink: #b794f6;    /* koyu yüzeylerde açık mor ikon / kenarlık vurgusu */
+  --color-ice: #7dd3fc;         /* ikincil soğuk vurgu (durum, link) */
+  --color-gold: #fbbf24;        /* öne çıkan rozeti, başarım yıldızı, Game Jam vurgusu */
+  --color-mint: #6ee7b7;        /* hazır/online LED, tokluk barı, Lounge vurgusu */
+  --color-rose: #f472b6;        /* baykuş kalpleri, Fotoğrafçılık vurgusu */
+  --color-ink: #f3eff8;         /* sıcak kırık beyaz ana metin */
+  --color-mute: #a79cc2;        /* mor tonlu okunabilir ikincil metin */
 
   --font-display: "Monocraft", ui-monospace, monospace;
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --font-retro: "MonocraftRetro", "Monocraft", ui-monospace, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-
-  --animate-blink-cursor: blink-cursor 1s steps(2, start) infinite;
-  --animate-icon-hop: icon-hop 0.7s steps(2, end) infinite;
-  --animate-pulse-dot: pulse-dot 2s steps(2, end) infinite;
-
-  @keyframes blink-cursor {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-  @keyframes icon-hop {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(251 113 133 / 0.65); }
-    50% { opacity: 0.75; box-shadow: 0 0 6px 2px rgb(251 113 133 / 0.3); }
-  }
 }
 
-/* Özel piksel ok imleçleri (krem varsayılan, camgöbeği etkileşimli) */
 @layer base {
   html,
   body,
@@ -79,26 +62,20 @@
   }
   body {
     @apply bg-void text-ink font-sans antialiased;
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 10 12' shape-rendering='crispEdges'%3E%3Cpath fill='%230d081c' d='M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v2H5v-1H4V9H3v1H2v1H0z'/%3E%3Cpath fill='%23f6f1e7' d='M1 1h1v1h1v1h1v1h1v1h1v1h1v1H4v1h1v2H4V8H3V7H2v2H1z'/%3E%3C/svg%3E") 0 0, auto;
     -webkit-tap-highlight-color: transparent;
   }
-  a,
-  button,
-  [role="button"],
-  [role="option"],
-  [role="tab"],
-  label {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 10 12' shape-rendering='crispEdges'%3E%3Cpath fill='%230d081c' d='M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v1h1v2H5v-1H4V9H3v1H2v1H0z'/%3E%3Cpath fill='%2367e8f9' d='M1 1h1v1h1v1h1v1h1v1h1v1H4v1h1v2H4V8H3V7H2v2H1z'/%3E%3C/svg%3E") 0 0, pointer;
+  p {
+    text-wrap: pretty;
   }
   ::selection {
-    background: rgb(168 85 247 / 0.45);
-    color: #fff;
+    background: rgb(155 114 242 / 0.35);
+    color: var(--color-ink);
   }
   :focus-visible {
     outline: 2px solid var(--color-ice);
     outline-offset: 2px;
   }
-  /* Monocraft kodlama ligatürlerini (//, -> vb.) kapat */
+  /* Monocraft kodlama ligatürlerini kapat */
   .font-display,
   .font-retro,
   h1,
@@ -106,179 +83,146 @@
   h3,
   h4,
   button,
-  .pwin-title {
+  .btn-quiet,
+  .btn-accent {
     font-variant-ligatures: none;
     font-feature-settings: "liga" 0, "calt" 0;
   }
   * {
     scrollbar-width: thin;
-    scrollbar-color: #4a3785 #150e2b;
+    scrollbar-color: #3a3061 transparent;
   }
   *::-webkit-scrollbar { width: 8px; height: 8px; }
-  *::-webkit-scrollbar-thumb { background: #4a3785; border: 1px solid #0d081c; }
-  *::-webkit-scrollbar-track { background: #150e2b; }
+  *::-webkit-scrollbar-thumb { background: #3a3061; }
+  *::-webkit-scrollbar-track { background: transparent; }
 }
 
 @layer components {
-  /* Retro OS Penceresi */
-  .pwin {
-    border: 2px solid #44317a;
-    background: rgb(30 21 59 / 0.93);
+  /* Retro konsol panel yüzeyi */
+  .console-panel,
+  .surface {
+    background: rgb(23 18 41 / 0.93);
+    border: 2px solid var(--color-border);
     box-shadow:
-      inset 1px 1px 0 rgb(246 241 231 / 0.1),
-      inset -1px -1px 0 rgb(7 4 16 / 0.65),
-      4px 4px 0 #070410,
-      0 0 18px rgb(168 85 247 / 0.14);
-    border-radius: 0;
+      inset 0 1px 0 rgb(255 255 255 / 0.07),
+      0 4px 0 rgb(5 3 12 / 0.85),
+      0 16px 36px rgb(5 3 12 / 0.55);
   }
 
-  /* Retro OS Başlık Çubuğu */
-  .pwin-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.4rem 0.6rem;
-    background: linear-gradient(90deg, #352663, #1a1136);
-    border-bottom: 2px solid #0d081c;
-    box-shadow: inset 0 1px 0 rgb(232 121 249 / 0.28);
+  /* Retro panel üst başlık şeridi */
+  .console-bar {
+    @apply flex items-center justify-between gap-2 border-b-2 border-border bg-deep/90 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-mute;
   }
 
-  /* Pencere başlık yazısı */
-  .pwin-title {
-    @apply flex min-w-0 items-center gap-2 truncate font-display text-[13px] font-semibold tracking-wide text-ink;
-    text-shadow: 2px 2px 0 #070410;
+  /* İkincil piksel buton */
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-border bg-panel/90 px-3 py-1.5 font-display text-xs text-ink/90 transition-[colors,transform,box-shadow] duration-100 hover:border-neon-ink/60 hover:bg-panel-hi hover:text-ink active:translate-y-[2px] active:shadow-none;
+    box-shadow: 0 2px 0 rgb(5 3 12 / 0.8);
   }
 
-  /* Pencere sağ köşesindeki küçük kare butonlar (_ □ ×) */
-  .pwin-nub {
-    display: inline-grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    border: 1px solid #070410;
-    background: #3d2c70;
-    color: #f6f1e7;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1;
-    box-shadow: inset 1px 1px 0 rgb(246 241 231 / 0.28), inset -1px -1px 0 rgb(7 4 16 / 0.65);
-  }
-
-  /* Sert piksel gölgeli başlık efekti */
-  .pixel-heading {
-    text-shadow: 3px 3px 0 #070410, 0 0 22px rgb(232 121 249 / 0.38);
-  }
-
-  /* 3D eğimli krem piksel buton */
-  .pixel-btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-pxshadow bg-ink px-4 py-2 font-display text-sm font-semibold tracking-wide text-void transition-colors duration-100;
+  /* Tek ana vurgu butonu (derin mor, beyaz metinle yüksek kontrast) */
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-neon bg-neon px-4 py-2 font-display text-sm text-white transition-[colors,transform,box-shadow] duration-100 hover:border-neon-hi hover:bg-neon-hi active:translate-y-[2px] active:shadow-none;
     box-shadow:
-      inset -3px -3px 0 #c9bddc,
-      inset 2px 2px 0 #fff,
-      3px 3px 0 #070410;
-  }
-  .pixel-btn:hover {
-    background: var(--color-ice);
-    box-shadow:
-      inset -3px -3px 0 #2bb5cb,
-      inset 2px 2px 0 #cffafe,
-      3px 3px 0 #070410,
-      0 0 14px rgb(103 232 249 / 0.45);
-  }
-  .pixel-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: inset 2px 2px 0 rgb(7 4 16 / 0.3), 1px 1px 0 #070410;
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 3px 0 #3b1380;
   }
 
-  /* Birincil mor-camgöbeği vurgulu 3D piksel buton */
-  .pixel-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-pxshadow px-5 py-2.5 font-display text-[15px] font-bold tracking-wide text-white transition-all duration-100;
-    background: linear-gradient(180deg, #b866f9, #8b38d9);
-    box-shadow:
-      inset -3px -3px 0 #5b2196,
-      inset 2px 2px 0 rgb(255 255 255 / 0.32),
-      3px 3px 0 #070410,
-      0 0 18px rgb(168 85 247 / 0.38);
-  }
-  .pixel-btn-primary:hover {
-    background: linear-gradient(180deg, #ec85fb, #a855f7);
-    box-shadow:
-      inset -3px -3px 0 #701a94,
-      inset 2px 2px 0 rgb(255 255 255 / 0.4),
-      3px 3px 0 #070410,
-      0 0 24px rgb(232 121 249 / 0.52);
-  }
-  .pixel-btn-primary:active {
-    transform: translate(2px, 2px);
-    box-shadow: inset 2px 2px 0 rgb(7 4 16 / 0.4), 1px 1px 0 #070410;
-  }
-
-  /* Üst HUD / görev çubuğu koyu mürdüm butonları */
-  .hud-btn {
-    @apply inline-flex items-center gap-1.5 border-2 border-pxshadow bg-panel-hi px-2.5 py-1.5 font-display text-[12px] font-semibold tracking-wide text-ink transition-colors duration-100 hover:bg-[#432f7d] hover:text-ice;
-    box-shadow:
-      inset 1px 1px 0 rgb(246 241 231 / 0.2),
-      inset -2px -2px 0 rgb(7 4 16 / 0.6),
-      2px 2px 0 #070410;
-  }
-  .hud-btn:active {
-    transform: translate(1px, 1px);
-    box-shadow: inset 2px 2px 0 rgb(7 4 16 / 0.5), 1px 1px 0 #070410;
-  }
-
-  /* Küçük etiket */
-  .hud-label {
-    @apply font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-mute;
-  }
-
-  /* Klavye tuşu */
+  /* Minimal retro klavye tuşu */
   .kbd {
-    @apply inline-flex min-w-[1.5rem] items-center justify-center border border-panel-hi bg-deep px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink;
-    box-shadow: inset 0 -2px 0 #070410;
+    @apply inline-flex min-w-[1.4rem] items-center justify-center border border-border bg-deep px-1.5 py-0.5 font-mono text-[11px] text-mute shadow-[0_2px_0_#07050f];
   }
 
-  /* Teknoloji / kategori etiketi */
+  /* Sade etiket */
   .tag {
-    @apply inline-flex items-center border border-ice/35 bg-deep/90 px-2 py-0.5 font-mono text-[11px] text-ice;
+    @apply inline-flex items-center border border-border bg-deep/80 px-2 py-0.5 font-mono text-[11px] text-mute;
   }
 
-  /* Bölüm üst başlığı */
-  .section-kicker {
-    @apply font-retro text-lg leading-none tracking-wider text-ice;
+  /* Bölüm içi alt etiket */
+  .label-muted {
+    @apply font-mono text-[11px] text-mute;
   }
 
-  /* Alt çizgili retro link */
-  .pixel-link {
-    @apply font-display text-xs font-semibold text-ice underline decoration-ice/60 underline-offset-4 transition-colors hover:text-magenta hover:decoration-magenta;
-  }
-
-  /* Görev panosu */
-  .quest-board {
-    @apply border-2 border-panel-hi bg-deep/85 p-4 sm:p-5;
-    box-shadow: inset 0 0 28px rgb(7 4 16 / 0.8), 0 0 20px rgb(232 121 249 / 0.12);
-  }
-
-  /* CRT tarama çizgileri + vinyet */
+  /* Hafif CRT tarama çizgisi katmanı */
   .crt-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 70;
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(
-        0deg,
-        rgb(0 0 0 / 0.11) 0 1px,
-        transparent 1px 3px
-      ),
-      radial-gradient(ellipse at center, transparent 58%, rgb(7 4 16 / 0.45) 100%);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgb(0 0 0 / 0.13) 3px,
+      rgb(0 0 0 / 0.13) 4px
+    );
+    box-shadow: inset 0 0 90px rgb(5 3 12 / 0.45);
   }
+}
 
-  /* Eski yardımcılar — geçiş sırasında yumuşak görünüm */
-  .pixelated {
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
+/* =============================================================================
+ *  KÜÇÜK RETRO ADIMLI ANİMASYONLAR
+ * ========================================================================== */
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pixel-hop {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-3px); }
+  70% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes led-pulse {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.45; }
+}
+
+@keyframes star-twinkle {
+  0%, 49% { opacity: 0.9; transform: scale(1); }
+  50%, 100% { opacity: 0.25; transform: scale(0.8); }
+}
+
+@keyframes float-up {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1.1); }
+}
+
+@keyframes shutter-flash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink 0.9s steps(2, end) infinite;
+}
+
+.animate-pixel-hop {
+  animation: pixel-hop 0.36s steps(3, end);
+}
+
+.animate-led-pulse {
+  animation: led-pulse 1.8s steps(2, end) infinite;
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 2.6s steps(2, end) infinite;
+}
+
+.animate-float-up {
+  animation: float-up 0.85s ease-out forwards;
+}
+
+.animate-shutter-flash {
+  animation: shutter-flash 0.22s ease-out forwards;
+}
+
+.animate-confetti-fall {
+  animation: confetti-fall 1.6s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

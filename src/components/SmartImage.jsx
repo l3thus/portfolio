@@ -1,19 +1,21 @@
 import { useState } from 'react';
-import { ImageOff } from 'lucide-react';
+import { icons } from '../utils/icons';
 
-/** Görsel bulunamazsa (henüz eklenmemişse) retro çerçeveli bir yer tutucu gösterir. */
+const { Image } = icons;
+
+/** Görsel bulunamazsa sakin bir yer tutucu gösterir. */
 export default function SmartImage({ src, alt = '', className = '', imgClassName = '', ...rest }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center gap-2 overflow-hidden bg-deep text-mute ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-deep text-mute ${className}`}
         role="img"
         aria-label={alt || 'Görsel yer tutucu'}
       >
-        <ImageOff size={22} strokeWidth={1.6} className="text-ice/70" />
-        <span className="px-3 text-center font-mono text-[10px] tracking-wider">
+        <Image size={20} className="text-mute/70" />
+        <span className="px-3 text-center font-mono text-[11px]">
           {src ? src : 'Görsel eklenecek'}
         </span>
       </div>
@@ -21,7 +23,7 @@ export default function SmartImage({ src, alt = '', className = '', imgClassName
   }
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div className={`overflow-hidden bg-deep ${className}`}>
       <img
         src={src}
         alt={alt}

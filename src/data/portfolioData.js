@@ -12,10 +12,9 @@
  *    yani dosyayı eklemeden önce de yol yazabilirsin; site bozulmaz.
  *
  *  İKONLAR:
- *  - `icon` alanlarına https://lucide.dev/icons adresindeki ikon adlarını
- *    PascalCase olarak yaz (örn. "Camera", "Gamepad2", "Code2").
- *    Kullanılabilir ikonlar: src/utils/icons.js içindeki listede tanımlıdır;
- *    yeni bir ikon kullanmak istersen oraya da eklemen yeterli.
+ *  - `icon` alanlarına src/utils/icons.js içinde tanımlı piksel ikon anahtarlarını
+ *    yaz (örn. "Camera", "Gamepad2", "Code2"). Yeni bir pixelarticons ikonu
+ *    eklemek istersen src/utils/icons.js dosyasına ekleyebilirsin.
  *
  *  SEVİYELER:
  *  - `level` alanları 0–100 arası sayıdır ve barların doluluk oranını belirler.
@@ -285,6 +284,7 @@ export const modes = [
     code: '01',
     title: 'Yazılım & Projeler',
     icon: 'Code2',
+    accent: 'ice',
     tagline: 'Kod ile inşa ettiklerim',
     summary:
       'Web ve masaüstü projelerim, kullandığım teknolojiler ve kaynak kod / canlı demo bağlantıları.',
@@ -300,6 +300,7 @@ export const modes = [
     code: '02',
     title: 'Fotoğrafçılık',
     icon: 'Camera',
+    accent: 'rose',
     tagline: 'Kadrajdaki hikayeler',
     summary:
       'Kategori filtreli fotoğraf galerisi, tam ekran inceleme ve düzenleme araçlarındaki yetkinliğim.',
@@ -315,6 +316,7 @@ export const modes = [
     code: '03',
     title: 'İlk Game Jam Oyunum',
     icon: 'Gamepad2',
+    accent: 'gold',
     tagline: 'Featured Quest',
     badge: 'ÖNE ÇIKAN',
     summary:
@@ -331,6 +333,7 @@ export const modes = [
     code: '04',
     title: 'Lounge',
     icon: 'Sofa',
+    accent: 'mint',
     tagline: 'Profil & hobiler',
     summary:
       'Hakkımda kısa özet, eğitim bilgilerim ve ekran dışındaki ilgi alanlarım: Cardistry ve CS Espor.',
@@ -342,3 +345,54 @@ export const modes = [
     highlights: ['Haliç Üni — Bilgisayar Programcılığı', 'Cardistry · CS Espor'],
   },
 ];
+
+/* -----------------------------------------------------------------------------
+ *  9) ASCII BAYKUŞ MASKOTU — Lobideki sevilebilir / beslenebilir küçük dost
+ * -------------------------------------------------------------------------- */
+export const owlCompanion = {
+  // Baykuşun adı
+  name: 'Pixel',
+  // İsim altındaki kısa etiket
+  subtitle: 'Lobi Baykuşu',
+  // Sevildiğinde rastgele/sırayla gösterilen kısa replikler
+  petMessages: [
+    'Huu~ sevildim!',
+    'Kanatlarım gıdıklandı!',
+    'Kod yazarken eşlik ediyorum.',
+    'Bir daha sev, huu!',
+    'Gece kuşu modu aktif.',
+  ],
+  // Beslendiğinde gösterilen kısa replikler
+  feedMessages: [
+    'Kıtır kıtır! *nom*',
+    'Çok lezzetliymiş!',
+    'Enerjim yenilendi!',
+    'Leziz piksel kurabiye!',
+  ],
+  // Tokluk %100 iken beslemeye çalışılınca görünen mesaj
+  fullMessage: 'Çok tokum! Biraz sevsen yeter huu~',
+  // Uzun süre etkileşim olmazsa görünen uyku mesajı
+  sleepMessage: 'zZz... gece vardiyası...',
+  // Konami kodu aktifken görünen kutlama mesajı
+  partyMessage: 'HUU HUU! +30 CAN!',
+};
+
+/* -----------------------------------------------------------------------------
+ *  10) MİNİ RETRO KAMERA — Fotoğrafçılık sekmesindeki etkileşimli şipşak kamera
+ * -------------------------------------------------------------------------- */
+export const miniCameraConfig = {
+  // Kamera filtre listesi (id alanlarını değiştirme; filtre efekti buna göre uygulanır)
+  filters: [
+    { id: 'purple', label: 'Mor Retro' },
+    { id: 'gameboy', label: 'Game Boy' },
+    { id: 'bw', label: 'Siyah-Beyaz' },
+    { id: 'warm', label: 'Sıcak Film' },
+  ],
+  // Web kamerası kapalıyken stüdyo vizöründe gezilebilecek sahneler
+  studioScenes: [
+    { id: 'istanbul', label: 'İstanbul Gece', src: '/bg-istanbul.png' },
+    { id: 'kadikoy', label: 'Neon Gece', src: '/photos/photo-01.svg' },
+    { id: 'karakoy', label: 'Simetri', src: '/photos/photo-03.svg' },
+    { id: 'halic', label: 'Köprü Hatları', src: '/photos/photo-07.svg' },
+  ],
+};

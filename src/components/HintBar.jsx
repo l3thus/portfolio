@@ -1,63 +1,35 @@
-import { useEffect, useState } from 'react';
-import { Monitor } from 'lucide-react';
-import { PixelFloppyIcon } from './PixelIcons';
+import { AnimatePresence, motion } from 'framer-motion';
+import { icons } from '../utils/icons';
+import { profile } from '../data/portfolioData';
 
-function getIstanbulTime() {
-  try {
-    return new Intl.DateTimeFormat('tr-TR', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-      timeZone: 'Europe/Istanbul',
-    }).format(new Date());
-  } catch {
-    return '';
-  }
-}
+const { Star, Check, Close } = icons;
 
-/** Alt sabit retro OS görev çubuğu + klavye ipuçları + CRT anahtarı + saat. */
-export default function HintBar({ context = 'lobby', activeLabel = 'Lobi', crtOn, onToggleCrt, onHome }) {
-  const [clock, setClock] = useState(getIstanbulTime);
-
-  useEffect(() => {
-    const id = setInterval(() => setClock(getIstanbulTime()), 30000);
-    return () => clearInterval(id);
-  }, []);
-
+/** Alt retro konsol ipucu çubuğu + gizli başarımlar (easter eggs) çekmecesi. */
+export default function HintBar({
+  context = 'lobby',
+  eggsFound = [],
+  eggsTotal = 3,
+  eggsList = [],
+  eggsOpen = false,
+  onToggleEggs,
+}) {
   const hints =
     context === 'lightbox'
       ? [
           [['←', '→'], 'Gezin'],
-          [['ESC'], 'Kapat'],
+          [['Esc'], 'Kapat'],
         ]
       : context === 'section'
-        ? [[['ESC'], 'Lobi']]
+        ? [[['Esc'], 'Lobiye dön']]
         : [
             [['↑', '↓'], 'Seç'],
-            [['ENTER'], 'Aç'],
-            [['ESC'], 'Geri'],
+            [['Enter'], 'Aç'],
+            [['Esc'], 'Geri'],
           ];
 
   return (
-    <footer className="relative z-30 shrink-0 border-t-2 border-ice/40 bg-deep/95 px-2 py-1.5 shadow-[0_-4px_18px_rgb(103_232_249/0.12)] sm:px-3">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2">
-        {/* Sol: Start + Aktif pencere sekmesi */}
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-          <button
-            id="taskbar-start"
-            type="button"
-            onClick={onHome}
-            className="hud-btn shrink-0 bg-panel-hi px-2 py-1 font-display text-[11px] font-bold tracking-wider text-ink sm:px-2.5"
-          >
-            <PixelFloppyIcon size={15} />
-            <span>BURAK.EXE</span>
-          </button>
-          <span className="truncate border border-ice/50 bg-panel px-2.5 py-1 font-display text-[11px] font-semibold text-ice sm:text-xs">
-            {activeLabel}
-          </span>
-        </div>
-
-        {/* Orta: klavye ipuçları */}
+    <footer className="relative z-20 shrink-0 px-4 pb-3 sm:px-6 sm:pb-4">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 border-t-2 border-border/70 pt-3">
         <div className="hidden items-center gap-4 md:flex" aria-label="Klavye kısayolları">
           {hints.map(([keys, label]) => (
             <span key={label} className="flex items-center gap-1.5">
@@ -68,30 +40,91 @@ export default function HintBar({ context = 'lobby', activeLabel = 'Lobi', crtOn
                   </kbd>
                 ))}
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-mute">{label}</span>
+              <span className="font-mono text-[11px] text-mute">{label}</span>
             </span>
           ))}
         </div>
+        <p className="font-sans text-xs text-mute md:hidden">Açmak için bir bölüme dokun</p>
 
-        {/* Sağ: CRT anahtarı + saat */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="relative flex shrink-0 items-center gap-3">
+          <AnimatePresence>
+            {eggsOpen && (
+              <motion.div
+                id="eggs-popover"
+                role="dialog"
+                aria-label="Gizli başarımlar"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.14 }}
+                className="console-panel absolute bottom-10 right-0 z-30 w-72 overflow-hidden sm:w-80"
+              >
+                <div className="console-bar">
+                  <span className="flex items-center gap-1.5 text-gold">
+                    <Star size={12} />
+                    GİZLİ BAŞARIMLAR ({eggsFound.length}/{eggsTotal})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onToggleEggs}
+                    className="text-mute hover:text-ink"
+                    aria-label="Kapat"
+                  >
+                    <Close size={13} />
+                  </button>
+                </div>
+                <ul className="divide-y divide-border/60 p-2">
+                  {eggsList.map((egg) => {
+                    const unlocked = eggsFound.includes(egg.id);
+                    return (
+                      <li key={egg.id} className="flex items-start gap-2.5 px-2 py-2">
+                        <span
+                          className={`mt-0.5 grid size-5 shrink-0 place-items-center border ${
+                            unlocked
+                              ? 'border-mint/60 bg-deep text-mint'
+                              : 'border-border bg-deep text-mute/70'
+                          }`}
+                        >
+                          {unlocked ? <Check size={11} /> : <Star size={10} />}
+                        </span>
+                        <div className="min-w-0">
+                          <p
+                            className={`font-display text-xs font-bold ${
+                              unlocked ? 'text-gold' : 'text-ink/80'
+                            }`}
+                          >
+                            {unlocked ? egg.title : '???'}
+                          </p>
+                          <p className="mt-0.5 font-sans text-xs text-mute">{egg.hint}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <button
-            id="hud-crt-toggle"
+            id="eggs-toggle"
             type="button"
-            onClick={onToggleCrt}
-            aria-pressed={crtOn}
-            className={`hud-btn px-2 py-1 text-[10px] sm:text-[11px] ${crtOn ? 'border-ice/50 text-ice' : 'text-mute'}`}
-            title="CRT ekran çizgilerini aç/kapat"
+            onClick={onToggleEggs}
+            aria-expanded={eggsOpen}
+            aria-controls="eggs-popover"
+            className={`inline-flex items-center gap-1.5 border border-border bg-deep px-2 py-1 font-mono text-[11px] tabular-nums transition-colors hover:border-gold/70 ${
+              eggsFound.length === eggsTotal ? 'border-gold/60 text-gold' : 'text-ink/90'
+            }`}
+            title="Gizli başarımlar"
           >
-            <Monitor size={12} />
-            <span className="hidden sm:inline">CRT {crtOn ? 'AÇIK' : 'KAPALI'}</span>
-          </button>
-          {clock && (
-            <span className="hidden items-center gap-1.5 border border-panel-hi bg-void/70 px-2 py-1 font-retro text-base leading-none text-ink min-[420px]:inline-flex">
-              <span className="size-1.5 bg-coral" />
-              TR {clock}
+            <Star size={12} className="text-gold" />
+            <span>
+              {eggsFound.length}/{eggsTotal}
             </span>
-          )}
+          </button>
+
+          <p className="hidden font-mono text-[11px] text-mute sm:block">
+            {profile.name} · {profile.location}
+          </p>
         </div>
       </div>
     </footer>
