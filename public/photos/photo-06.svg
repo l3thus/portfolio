@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c2d12"/>
+      <stop offset="1" stop-color="#1c0f0a"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0.3" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect width="1200" height="800" fill="url(#r)"/>
+  <circle cx="600" cy="320" r="192" fill="#05030a" opacity="0.9"/>
+        <path d="M216 800 C 240 528, 960 528, 983.9999999999999 800 Z" fill="#05030a" opacity="0.9"/>
+        <circle cx="864" cy="176" r="264" fill="#fb923c" opacity="0.12"/>
+  <rect x="16" y="750" width="418.8" height="34" rx="3" fill="#07050f" fill-opacity="0.72"/>
+  <text x="28" y="764" font-family="monospace" font-size="11" fill="#f8fafc" letter-spacing="1.5">PHOTO 06 // YER TUTUCU</text>
+  <text x="28" y="778" font-family="monospace" font-size="9" fill="#94a3b8" letter-spacing="1">public/photos/ klasörüne kendi fotoğrafını ekle</text>
+</svg>
