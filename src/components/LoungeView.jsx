@@ -62,18 +62,19 @@ export default function LoungeView({ eggsFound = 0, eggsTotal = 3 }) {
         </dl>
 
         {links.length > 0 && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {links.map((s) => (
               <a
                 key={s.id}
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={s.label}
+                aria-label={`${s.label} (${s.handle})`}
                 title={s.label}
-                className="btn-quiet size-9 p-0"
+                className="btn-quiet gap-1.5 px-2.5 py-1.5 text-white hover:text-white"
               >
-                <DynamicIcon name={s.icon} size={16} />
+                <DynamicIcon name={s.icon} size={14} className="text-white" />
+                <span className="font-mono text-[11px] text-white">{s.handle}</span>
               </a>
             ))}
           </div>

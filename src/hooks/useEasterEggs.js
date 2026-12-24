@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { owlCompanion } from '../data/portfolioData';
 import { playSound } from '../utils/soundEffects';
 
 const STORAGE_KEY = 'portfolio:eggs';
@@ -111,10 +112,10 @@ export function useEasterEggs() {
       if (next.length === KONAMI_SEQ.length && next.every((k, i) => k === KONAMI_SEQ[i])) {
         seqRef.current = [];
         triggerKonamiBurst();
-        const unlocked = unlockEgg('konami', '+30 CAN! Pixel dans ediyor!');
+        const unlocked = unlockEgg('konami', `+30 CAN! ${owlCompanion.name} dans ediyor!`);
         if (!unlocked) {
           playSound('konami');
-          showToast('konami-replay', '+30 CAN! Konami Kodu aktif!', 'Pixel kutlama modunda.');
+          showToast('konami-replay', '+30 CAN! Konami Kodu aktif!', `${owlCompanion.name} kutlama modunda.`);
         }
       }
     };

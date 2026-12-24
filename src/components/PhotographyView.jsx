@@ -6,10 +6,10 @@ import { icons } from '../utils/icons';
 import { photography, skills } from '../data/portfolioData';
 import { playSound } from '../utils/soundEffects';
 
-const { Expand, MapPin, Camera } = icons;
+const { Expand, MapPin, Camera, Instagram, ExternalLink } = icons;
 const ALL = 'Tümü';
 
-/** 02 // Fotoğrafçılık */
+/** 03 // Fotoğrafçılık */
 export default function PhotographyView({ onOpenLightbox, onUnlockEgg }) {
   const [filter, setFilter] = useState(ALL);
   const categories = [ALL, ...photography.categories];
@@ -23,11 +23,25 @@ export default function PhotographyView({ onOpenLightbox, onUnlockEgg }) {
     <div className="space-y-10">
       <section className="grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="space-y-6">
-          <div className="space-y-2">
-            <h3 className="flex items-center gap-2 font-display text-base font-bold text-ink">
-              <Camera size={17} className="text-rose" />
-              <span>Kadraj &amp; Düzenleme</span>
-            </h3>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 font-display text-base font-bold text-ink">
+                <Camera size={17} className="text-rose" />
+                <span>Kadraj &amp; Düzenleme</span>
+              </h3>
+              {photography.instagramUrl && (
+                <a
+                  href={photography.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-border bg-deep px-2.5 py-1 font-mono text-xs text-white underline-offset-4 transition-colors hover:border-white/60 hover:text-white hover:underline"
+                >
+                  <Instagram size={13} className="text-white" />
+                  <span>{photography.instagramHandle}</span>
+                  <ExternalLink size={11} className="text-white/75" />
+                </a>
+              )}
+            </div>
             <p className="max-w-[60ch] font-sans text-[15px] leading-relaxed text-ink/85">
               {photography.intro}
             </p>

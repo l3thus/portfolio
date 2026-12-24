@@ -10,6 +10,16 @@ const { ArrowRight } = icons;
 function Preview({ mode }) {
   switch (mode.id) {
     case 'software':
+      if (projects.length === 0) {
+        return (
+          <div className="border border-border/80 bg-deep/80 px-4 py-3.5">
+            <p className="font-display text-sm text-ink">Projeler yakında</p>
+            <p className="mt-1 font-sans text-xs leading-relaxed text-mute">
+              Şu an yeni yazılım çalışmaları üzerinde ilerliyorum. Mevcut dil seviyelerim aşağıda.
+            </p>
+          </div>
+        );
+      }
       return (
         <ul className="divide-y divide-border/60 border border-border/80 bg-deep/80">
           {projects.slice(0, 3).map((p) => (
@@ -55,18 +65,19 @@ function Preview({ mode }) {
     default:
       return (
         <div className="divide-y divide-border/60 border border-border/80 bg-deep/80">
-          {lounge.education.slice(0, 1).map((e) => (
-            <div key={e.school} className="px-3.5 py-2.5">
-              <p className="font-display text-[13px] text-ink">{e.school}</p>
-              <p className="mt-0.5 font-sans text-xs text-mute">
-                {e.department} · {e.period}
-              </p>
+          {lounge.education.slice(0, 2).map((e) => (
+            <div key={e.school} className="flex items-baseline justify-between gap-3 px-3.5 py-2">
+              <div className="min-w-0">
+                <p className="truncate font-display text-[13px] text-ink">{e.school}</p>
+                <p className="mt-0.5 truncate font-sans text-xs text-mute">{e.department}</p>
+              </div>
+              <span className="shrink-0 font-mono text-[11px] text-mute">{e.period}</span>
             </div>
           ))}
-          <div className="px-3.5 py-2.5">
+          <div className="px-3.5 py-2">
             <p className="font-display text-[13px] text-ink">Cardistry &amp; CS Espor</p>
             <p className="mt-0.5 font-sans text-xs text-mute">
-              Kart manipülasyonu ve rekabetçi takım stratejileri
+              forzaEF · forzAurora · futWIN
             </p>
           </div>
         </div>

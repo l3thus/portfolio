@@ -98,15 +98,21 @@ export default function ContactModal({ onClose }) {
             </button>
           </div>
 
-          {contact.phone && (
-            <a
-              href={`tel:${contact.phone.replace(/\s/g, '')}`}
-              className="flex items-center gap-2.5 border border-border bg-deep px-3.5 py-2.5 font-sans text-sm text-ink transition-colors hover:border-neon-ink/60"
-            >
-              <Phone size={15} className="text-neon-ink" />
-              <span>{contact.phone}</span>
-            </a>
-          )}
+          {contact.phone &&
+            (/^\+?[0-9\s()-]{7,}$/.test(contact.phone.trim()) ? (
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                className="flex items-center gap-2.5 border border-border bg-deep px-3.5 py-2.5 font-sans text-sm text-ink transition-colors hover:border-neon-ink/60"
+              >
+                <Phone size={15} className="text-neon-ink" />
+                <span>{contact.phone}</span>
+              </a>
+            ) : (
+              <div className="flex items-center gap-2.5 border border-border bg-deep px-3.5 py-2.5 font-sans text-sm text-ink/90">
+                <Phone size={15} className="text-neon-ink" />
+                <span>{contact.phone}</span>
+              </div>
+            ))}
 
           {links.length > 0 && (
             <ul className="divide-y divide-border/60 border-t border-border/70 pt-2">
@@ -116,12 +122,14 @@ export default function ContactModal({ onClose }) {
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-3 py-2.5 font-sans text-sm text-ink/90 transition-colors hover:text-ink"
+                    className="group flex items-center gap-3 py-2.5 font-sans text-sm text-white transition-colors hover:text-white"
                   >
-                    <DynamicIcon name={s.icon} size={15} className="text-mute group-hover:text-neon-ink" />
-                    <span className="font-semibold">{s.label}</span>
-                    <span className="truncate text-mute">{s.handle}</span>
-                    <ExternalLink size={14} className="ml-auto text-mute opacity-0 transition-opacity group-hover:opacity-100" />
+                    <DynamicIcon name={s.icon} size={15} className="text-ink/80 group-hover:text-white" />
+                    <span className="font-semibold text-white">{s.label}</span>
+                    <span className="truncate text-white/80 underline-offset-4 group-hover:text-white group-hover:underline">
+                      {s.handle}
+                    </span>
+                    <ExternalLink size={14} className="ml-auto text-white/70 opacity-0 transition-opacity group-hover:opacity-100" />
                   </a>
                 </li>
               ))}

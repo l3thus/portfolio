@@ -25,25 +25,19 @@
  *  1) PROFİL — Üst HUD ve Lounge bölümünde görünen temel bilgiler
  * -------------------------------------------------------------------------- */
 export const profile = {
-  // Ad Soyad — HUD'un sol üstünde büyük harflerle görünür
+  // Ad Soyad — HUD'un sol üstünde görünür
   name: 'Burak Yücel',
   // HUD'da adının altındaki kısa satır
-  headline: 'Bilgisayar Programcılığı @ Haliç Üni',
+  headline: 'Haliç Üni · Bilgisayar Programcılığı',
   // Lounge ve iletişim modalında kullanılan unvan
   role: 'Yazılım Geliştirici & Fotoğrafçı',
-  // Oyuncu etiketi / takma ad (Lounge'daki karakter kartında görünür)
+  // Oyuncu etiketi / takma ad
   gamertag: 'l3thus',
   // Şehir / konum
   location: 'İstanbul, Türkiye',
-  // Üstteki retro DOS komut satırında görünen yol
-  dosPath: 'C:\\BURAK\\ISTANBUL',
-  // PLAYER 1 kartındaki kısa anlık ruh hali / odak satırı
-  mood: 'yeni projeler & gece çekimleri',
-  // Sağ üstte görünen son güncelleme tarihi
-  lastSave: '2026',
-  // HUD'daki canlı durum rozetinin yazısı (örn. "ONLINE", "AFK", "IN GAME")
+  // Durum rozeti yazısı
   status: 'ONLINE',
-  // Durum rozetinin yanında / iletişim modalında görünen müsaitlik notu
+  // Müsaitlik notu
   availability: 'Staj ve junior pozisyonlara açığım',
   // CV PDF yolu — dosyayı public/cv/ klasörüne bu isimle koy
   cvUrl: '/cv/Burak_Yucel_CV.pdf',
@@ -52,187 +46,173 @@ export const profile = {
 };
 
 /* -----------------------------------------------------------------------------
- *  2) İLETİŞİM & SOSYAL MEDYA — [İLETİŞİM] modalında listelenir
+ *  2) İLETİŞİM & SOSYAL MEDYA — [İLETİŞİM] modalında ve ilgili bölümlerde listelenir
  * -------------------------------------------------------------------------- */
 export const contact = {
   // E-posta adresin — "mailto:" bağlantısı otomatik oluşturulur
-  email: 'burak@example.com', // ← KENDİ E-POSTANI YAZ
-  // Telefon (isteğe bağlı). Göstermek istemiyorsan '' bırak.
-  phone: '',
+  email: 'burakyucll5@gmail.com',
+  // Telefon (numara yerine bilgi notu da yazılabilir)
+  phone: 'Mail atarsanız oradan paylaşabilirim',
   // Modalın üst kısmında görünen kısa mesaj
   message:
-    'Staj, proje iş birliği veya fotoğraf çekimi için bana yazabilirsin. Genellikle 24 saat içinde dönüş yaparım.',
+    'Staj, proje iş birliği veya fotoğraf çekimi için bana e-posta üzerinden ulaşabilirsin.',
 };
 
 // Sosyal bağlantılar — `url` alanını boş bırakırsan o satır gizlenir.
 export const socials = [
   { id: 'github', label: 'GitHub', handle: '@l3thus', url: 'https://github.com/l3thus', icon: 'Github' },
-  { id: 'linkedin', label: 'LinkedIn', handle: 'Burak Yücel', url: 'https://www.linkedin.com/in/kullanici-adin', icon: 'Linkedin' }, // ← LinkedIn linkini düzenle
-  { id: 'instagram', label: 'Instagram (Fotoğraf)', handle: '@kullanici_adin', url: 'https://www.instagram.com/kullanici_adin', icon: 'Instagram' }, // ← Instagram linkini düzenle
-  { id: 'itch', label: 'itch.io (Oyunlar)', handle: 'l3thus.itch.io', url: '', icon: 'Gamepad2' }, // ← itch.io sayfan varsa ekle
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: 'Burak Yücel',
+    url: 'https://www.linkedin.com/in/burak-y%C3%BCcel-7892b92b1/',
+    icon: 'Linkedin',
+  },
+  {
+    id: 'instagram-main',
+    label: 'Instagram',
+    handle: '@burakycxl',
+    url: 'https://www.instagram.com/burakycxl?knvt=bTJmZ2dkd2o3MXg1',
+    icon: 'Instagram',
+  },
+  {
+    id: 'instagram-photo',
+    label: 'Instagram (Fotoğraf)',
+    handle: '@burakk.raf',
+    url: 'https://www.instagram.com/burakk.raf?avpt=aGtsMnNkYnBqMWZ2',
+    icon: 'Camera',
+  },
+  { id: 'itch', label: 'itch.io', handle: 'l3thus.itch.io', url: 'https://l3thus.itch.io/', icon: 'Gamepad2' },
 ];
 
 /* -----------------------------------------------------------------------------
- *  3) YETENEKLER — Seviye barları ve rozetler
+ *  3) YETENEKLER — Seviye barları
  * -------------------------------------------------------------------------- */
 export const skills = {
-  // Yazılım teknolojileri — Yazılım bölümünde ve Inspector'da bar olarak görünür
+  // Yazılım dilleri — Yazılım bölümünde ve Inspector'da bar olarak görünür
   software: [
-    { name: 'JavaScript', level: 70, label: 'Orta Düzey' },
-    { name: 'React', level: 60, label: 'Orta Düzey' },
-    { name: 'HTML & CSS', level: 80, label: 'İyi' },
-    { name: 'C#', level: 55, label: 'Orta Düzey' },
-    { name: 'SQL', level: 50, label: 'Temel–Orta' },
-    { name: 'Git & GitHub', level: 65, label: 'Orta Düzey' },
+    { name: 'C#', level: 68, label: 'İyi' },
+    { name: 'HTML', level: 47, label: 'Orta Düzey' },
+    { name: 'CSS', level: 33, label: 'Temel–Orta' },
+    { name: 'SQL', level: 21, label: 'Temel' },
+    { name: 'JavaScript', level: 14, label: 'Başlangıç' },
   ],
   // Fotoğraf / yaratıcı araçlar — Fotoğrafçılık bölümünde görünür
   creative: [
-    { name: 'Adobe Lightroom', level: 60, label: 'Orta Düzey' },
-    { name: 'Adobe Photoshop', level: 55, label: 'Orta Düzey' },
+    { name: 'Adobe Lightroom', level: 73, label: 'İyi' },
+    { name: 'Adobe Photoshop', level: 48, label: 'Orta Düzey' },
   ],
-  // Küçük rozet olarak gösterilen ek araçlar / teknolojiler (seviye barı yok)
-  badges: ['VS Code', 'Vite', 'Tailwind CSS', 'Figma', 'Unity', 'Node.js'],
+  // Ek araç rozetleri (boş bırakılırsa gizlenir)
+  badges: [],
 };
 
 /* -----------------------------------------------------------------------------
- *  4) YAZILIM PROJELERİ — "01 // YAZILIM & PROJELER" bölümü
- *  Yeni proje eklemek için bir nesneyi kopyalayıp listenin sonuna yapıştır.
+ *  4) YAZILIM PROJELERİ — "02 // YAZILIM & PROJELER" bölümü
+ *  Yeni proje eklemek için bir nesneyi listenin içine ekle:
+ *  { id, title, year, status, description, tags: [], github, demo, image }
  * -------------------------------------------------------------------------- */
-export const projects = [
-  {
-    id: 'portfolio-lobby',
-    // Proje adı
-    title: 'Game Lobby Portfolio',
-    // Yıl veya tarih aralığı
-    year: '2026',
-    // Durum etiketi: "TAMAMLANDI", "GELİŞTİRİLİYOR", "PROTOTİP" vb.
-    status: 'GELİŞTİRİLİYOR',
-    // 1–2 cümlelik açıklama
-    description:
-      'Oyun seçim ekranı konseptinde, klavye ile tamamen kontrol edilebilen etkileşimli kişisel portfolyo ve CV sitesi.',
-    // Teknoloji etiketleri
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    // GitHub reposu linki ('' bırakırsan buton gizlenir)
-    github: 'https://github.com/l3thus/portfolio',
-    // Canlı demo linki ('' bırakırsan buton gizlenir)
-    demo: '',
-    // Kapak görseli (isteğe bağlı) — örn. "/projects/portfolio.png"
-    image: '',
-  },
-  {
-    id: 'proje-2',
-    title: 'Proje Adı #2',
-    year: '2025',
-    status: 'TAMAMLANDI',
-    description:
-      'Buraya projenin ne işe yaradığını, hangi problemi çözdüğünü ve senin projedeki rolünü kısaca yaz.',
-    tags: ['JavaScript', 'REST API', 'CSS'],
-    github: 'https://github.com/l3thus',
-    demo: '',
-    image: '',
-  },
-  {
-    id: 'proje-3',
-    title: 'Proje Adı #3',
-    year: '2025',
-    status: 'PROTOTİP',
-    description:
-      'Okul projesi, kişisel deneme veya hackathon çalışması olabilir. Kullandığın teknolojileri etiketlere ekle.',
-    tags: ['C#', 'SQL', '.NET'],
-    github: '',
-    demo: '',
-    image: '',
-  },
-];
+export const projects = [];
 
 /* -----------------------------------------------------------------------------
- *  5) FOTOĞRAFÇILIK — "02 // FOTOĞRAFÇILIK" bölümü
+ *  5) FOTOĞRAFÇILIK — "03 // FOTOĞRAFÇILIK" bölümü
  *  Fotoğraflarını public/photos/ klasörüne at ve aşağıya satır olarak ekle.
  *  `category` değeri, `categories` listesindeki isimlerden biri olmalı.
  * -------------------------------------------------------------------------- */
 export const photography = {
   // Bölüm başındaki kısa tanıtım metni
   intro:
-    'Sokak, portre ve şehir fotoğrafçılığı. Çekimden sonra Lightroom ile renk düzenlemesi, Photoshop ile rötuş ve kompozit çalışmaları yapıyorum.',
+    'Astrophotography, sokak, sürreal ve manzara fotoğrafçılığı. Çekimden sonra Lightroom ile renk düzenlemesi, Photoshop ile rötuş ve kompozit çalışmaları yapıyorum.',
+  // Fotoğraf Instagram hesabı (bölüm başında beyaz link olarak gösterilir)
+  instagramHandle: '@burakk.raf',
+  instagramUrl: 'https://www.instagram.com/burakk.raf?avpt=aGtsMnNkYnBqMWZ2',
   // Filtre butonları ("Tümü" otomatik eklenir, buraya yazma)
-  categories: ['Sokak', 'Portre', 'Mimari', 'Doğa'],
-  // Galeri listesi
+  categories: ['Astrophotography', 'Street', 'Surreal', 'Landscape'],
+  // Galeri listesi (kendi fotoğraflarını public/photos/ içine ekleyip buradan güncelle)
   photos: [
-    // src: dosya yolu | title: başlık | category: kategori | location: konum | meta: kamera/ayar bilgisi
-    { src: '/photos/photo-01.svg', title: 'Neon Gece', category: 'Sokak', location: 'Kadıköy', meta: '35mm · f/1.8 · 1/60s · ISO 1600' },
-    { src: '/photos/photo-02.svg', title: 'Sessiz Portre', category: 'Portre', location: 'Stüdyo', meta: '85mm · f/2 · 1/200s · ISO 200' },
-    { src: '/photos/photo-03.svg', title: 'Simetri', category: 'Mimari', location: 'Karaköy', meta: '24mm · f/8 · 1/250s · ISO 100' },
-    { src: '/photos/photo-04.svg', title: 'Sis ve Orman', category: 'Doğa', location: 'Belgrad Ormanı', meta: '50mm · f/4 · 1/125s · ISO 400' },
-    { src: '/photos/photo-05.svg', title: 'Yağmurlu Cadde', category: 'Sokak', location: 'Beyoğlu', meta: '35mm · f/2.8 · 1/80s · ISO 800' },
-    { src: '/photos/photo-06.svg', title: 'Işık Oyunu', category: 'Portre', location: 'Moda', meta: '50mm · f/1.8 · 1/500s · ISO 100' },
-    { src: '/photos/photo-07.svg', title: 'Köprü Hatları', category: 'Mimari', location: 'Haliç', meta: '16mm · f/11 · 2s · ISO 100' },
-    { src: '/photos/photo-08.svg', title: 'Altın Saat', category: 'Doğa', location: 'Çamlıca', meta: '70mm · f/5.6 · 1/320s · ISO 100' },
+    { src: '/photos/photo-01.svg', title: 'Gece Gökyüzü', category: 'Astrophotography', location: 'İstanbul', meta: '24mm · f/1.8 · 15s · ISO 1600' },
+    { src: '/photos/photo-05.svg', title: 'Yağmurlu Cadde', category: 'Street', location: 'Beyoğlu', meta: '35mm · f/2.8 · 1/80s · ISO 800' },
+    { src: '/photos/photo-02.svg', title: 'Rüya Katmanı', category: 'Surreal', location: 'Stüdyo', meta: '50mm · f/2 · 1/200s · ISO 200' },
+    { src: '/photos/photo-04.svg', title: 'Sis ve Orman', category: 'Landscape', location: 'Belgrad Ormanı', meta: '50mm · f/4 · 1/125s · ISO 400' },
+    { src: '/photos/photo-03.svg', title: 'Şehir Hattı', category: 'Street', location: 'Karaköy', meta: '24mm · f/8 · 1/250s · ISO 100' },
+    { src: '/photos/photo-06.svg', title: 'Işık Kırılması', category: 'Surreal', location: 'Moda', meta: '50mm · f/1.8 · 1/500s · ISO 100' },
+    { src: '/photos/photo-07.svg', title: 'Samanyolu İzleri', category: 'Astrophotography', location: 'Şile', meta: '16mm · f/2.8 · 20s · ISO 3200' },
+    { src: '/photos/photo-08.svg', title: 'Altın Saat', category: 'Landscape', location: 'Çamlıca', meta: '70mm · f/5.6 · 1/320s · ISO 100' },
   ],
 };
 
 /* -----------------------------------------------------------------------------
- *  6) İLK GAME JAM OYUNUM — "03 // İLK GAME JAM OYUNUM" bölümü
+ *  6) İLK GAME JAM OYUNUM — "04 // İLK GAME JAM OYUNUM" bölümü
  *  Görselleri public/gamejam/ klasörüne koy.
  * -------------------------------------------------------------------------- */
 export const gameJam = {
   // Oyunun adı
-  title: 'Oyunun Adı',
+  title: 'Yankı',
   // Tek satırlık slogan
-  tagline: 'İlk Game Jam\'imde 48 saatte sıfırdan geliştirdiğim oyun.',
-  // Etkinlik adı (örn. "Global Game Jam 2025")
-  jamName: 'Game Jam Etkinlik Adı',
+  tagline: 'Karanlıkta yalnızca ses dalgalarıyla yolunu bulduğun bir kaçış oyunu.',
+  // Etkinlik adı
+  jamName: 'Quest Jam',
   // Jam teması
-  theme: 'Jam Teması',
+  theme: 'Etki',
   // Tarih
-  date: '2025',
+  date: '2026',
   // Süre
   duration: '48 Saat',
   // Ekipteki rolün
-  role: 'Oyun Programcısı',
+  role: 'Developer',
   // Ekip büyüklüğü
-  team: '3 Kişi',
+  team: '2 Kişi',
   // Tür
-  genre: 'Aksiyon / Bulmaca',
+  genre: 'Escape',
   // Oyun motoru
   engine: 'Unity',
   // Kullanılan diğer araçlar
-  tools: ['C#', 'Aseprite', 'Photoshop', 'GitHub'],
+  tools: ['Unity', 'C#'],
   // Kapak görseli
   cover: '/gamejam/cover.svg',
   // Ekran görüntüleri (istediğin kadar ekleyebilirsin)
   screenshots: [
     { src: '/gamejam/screenshot-01.svg', caption: 'Ana menü' },
-    { src: '/gamejam/screenshot-02.svg', caption: 'Oynanış' },
-    { src: '/gamejam/screenshot-03.svg', caption: 'Boss bölümü' },
+    { src: '/gamejam/screenshot-02.svg', caption: 'Sonar mekaniği' },
+    { src: '/gamejam/screenshot-03.svg', caption: 'Kaçış bölümü' },
   ],
   // Geliştirme hikayesi — her eleman ayrı bir paragraf olur
   story: [
-    'Buraya jam\'e nasıl katıldığını, temayı duyduğunda aklına gelen ilk fikri ve ekibinle nasıl iş bölümü yaptığınızı yaz.',
-    '48 saat boyunca karşılaştığın teknik zorlukları (örn. fizik, yapay zeka, performans) ve bunları nasıl çözdüğünü anlat.',
-    'Son olarak bu deneyimden ne öğrendiğini ve bir sonraki jam\'de neyi farklı yapacağını ekle.',
+    'Tasarımcımız olmadan katıldığımız Quest Jam\'de, "Etki" temasını yalnızca anlatmak yerine fiziksel olarak hissettirecek bir mekanik kurmak istedik.',
+    'Yarasaların ekolokasyonundan ilham alarak, oyuncunun çıkardığı ses dalgalarıyla karanlıkta önünü görmesini sağlayan bir sonar mekaniği geliştirdik. Gönderilen her ses dalgası çevredeki duvar ve engelleri kısa süreliğine görünür kılarak çıkışa giden yolu aydınlatıyor.',
+    'İki kişilik geliştirici ekibi olarak 48 saat içinde Unity ile sıfırdan prototipleyip oynanabilir bir kaçış deneyimine dönüştürdük.',
   ],
   // Öne çıkan özellikler / mekanikler
-  features: ['Özgün oyun mekaniği #1', 'Elle çizilmiş piksel sanat', 'Dinamik zorluk seviyesi'],
+  features: [
+    'Yarasalardan ilham alan ses dalgalı sonar görüş mekaniği',
+    '"Etki" temasını fiziksel olarak hissettiren karanlık kaçış atmosferi',
+    'Tasarımcısız 2 kişilik ekiple 48 saatte Unity ile geliştirildi',
+  ],
   // Oyna / İndir / Kaynak kod linkleri ('' bırakırsan buton pasif görünür)
-  playUrl: '',
+  playUrl: 'https://l3thus.itch.io/yanki',
   downloadUrl: '',
   sourceUrl: '',
 };
 
 /* -----------------------------------------------------------------------------
- *  7) LOUNGE — "04 // LOUNGE (PROFİL & HOBİLER)" bölümü
+ *  7) LOUNGE — "01 // LOUNGE (PROFİL & HOBİLER)" bölümü
  * -------------------------------------------------------------------------- */
 export const lounge = {
   // Hakkımda paragrafı
   about:
-    'Haliç Üniversitesi\'nde Bilgisayar Programcılığı okuyorum. Kod yazarken de fotoğraf çekerken de aynı şeyin peşindeyim: temiz bir kompozisyon ve iyi bir kullanıcı deneyimi. Web teknolojileri ve oyun geliştirme üzerine kendimi geliştiriyor, ilk profesyonel deneyimim için staj fırsatları arıyorum.',
-  // Eğitim bilgisi
+    'Haydarpaşa MTAL Bilişim çıkışlıyım ve şu an Haliç Üniversitesi\'nde Bilgisayar Programcılığı okuyorum. Kod yazarken de fotoğraf çekerken de temiz bir kompozisyon ve iyi bir deneyim peşindeyim. C# ve Unity ile oyun/yazılım geliştirme, Lightroom ve Photoshop ile görsel üretim üzerine kendimi geliştiriyorum.',
+  // Eğitim bilgisi (en yeniden eskiye)
   education: [
     {
       school: 'Haliç Üniversitesi',
       department: 'Bilgisayar Programcılığı (Ön Lisans)',
-      period: '2024 — Devam ediyor', // ← Yıllarını düzenle
-      note: 'Web programlama, veritabanı yönetimi, nesne yönelimli programlama',
+      period: '2026 — Devam ediyor',
+      note: 'Programlama, veritabanı ve yazılım geliştirme temelleri',
+    },
+    {
+      school: 'Haydarpaşa MTAL',
+      department: 'Bilişim Teknolojileri',
+      period: '2021 — 2025',
+      note: 'Yazılım temelleri, C#, web teknolojileri ve veritabanı eğitimi',
     },
   ],
   // Hobi kartları
@@ -252,97 +232,95 @@ export const lounge = {
       title: 'CS Espor',
       subtitle: 'Counter-Strike rekabetçi sahnesi',
       description:
-        'Major turnuvaları, takım stratejileri ve maç analizlerini yakından takip ediyorum. Takım oyunu ve hızlı karar verme üzerine çok şey öğretiyor.',
-      tags: ['Majors', 'Taktik Analiz', 'Takım Oyunu'],
+        'Major turnuvaları, takım stratejileri ve maç analizlerini yakından takip ediyorum. Özellikle temsilcilerimizin maçlarını kaçırmam.',
+      tags: ['forzaEF', 'forzAurora', 'futWIN'],
     },
   ],
   // Karakter kartındaki "equipped" (kuşanılan araç/ilgi) satırları
   equipped: [
-    { slot: 'YAZILIM', item: 'React, Vite, C#' },
+    { slot: 'YAZILIM', item: 'C#, HTML, CSS, SQL, JS' },
     { slot: 'DÜZENLEME', item: 'Lightroom & Photoshop' },
     { slot: 'EL BECERİSİ', item: 'Cardistry destesi' },
-    { slot: 'İZLİYOR', item: 'CS Espor Major maçları' },
+    { slot: 'CS ESPOR', item: 'forzaEF · forzAurora · futWIN' },
   ],
   // Karakter kartındaki kısa bilgi satırları
   quickFacts: [
     { label: 'Sınıf', value: 'Developer / Photographer' },
-    { label: 'Ana Silah', value: 'JavaScript + Lightroom' },
-    { label: 'Diller', value: 'Türkçe (Ana dil), İngilizce' }, // ← Dil seviyeni düzenle
-    { label: 'Hedef', value: 'Frontend & Oyun Geliştirme' },
+    { label: 'Ana Araçlar', value: 'C# · Unity · Lightroom' },
+    { label: 'Diller', value: 'Türkçe (Ana dil), İngilizce (B2)' },
+    { label: 'Hedef', value: 'Şu an belli değil' },
   ],
 };
 
 /* -----------------------------------------------------------------------------
  *  8) LOBİ MODLARI — Sol taraftaki 4 kart ve sağdaki Inspector paneli
- *  `stats` → Inspector'daki barlar (value: 0–100)
- *  `highlights` → Inspector'daki madde işaretli kısa notlar
  *  `id` alanlarını DEĞİŞTİRME (bölümleri eşleştirmek için kullanılır).
  * -------------------------------------------------------------------------- */
 export const modes = [
   {
-    id: 'software',
-    code: '01',
-    title: 'Yazılım & Projeler',
-    icon: 'Code2',
-    accent: 'ice',
-    tagline: 'Kod ile inşa ettiklerim',
-    summary:
-      'Web ve masaüstü projelerim, kullandığım teknolojiler ve kaynak kod / canlı demo bağlantıları.',
-    stats: [
-      { label: 'Frontend', value: 72 },
-      { label: 'Problem Çözme', value: 75 },
-      { label: 'Backend', value: 50 },
-    ],
-    highlights: ['React + Vite ile modern arayüzler', 'GitHub üzerinde açık kaynak repolar'],
-  },
-  {
-    id: 'photography',
-    code: '02',
-    title: 'Fotoğrafçılık',
-    icon: 'Camera',
-    accent: 'rose',
-    tagline: 'Kadrajdaki hikayeler',
-    summary:
-      'Kategori filtreli fotoğraf galerisi, tam ekran inceleme ve düzenleme araçlarındaki yetkinliğim.',
-    stats: [
-      { label: 'Adobe Lightroom', value: 60 },
-      { label: 'Adobe Photoshop', value: 55 },
-      { label: 'Kompozisyon', value: 75 },
-    ],
-    highlights: ['Sokak, portre ve mimari', 'Lightroom & Photoshop — Orta Düzey'],
-  },
-  {
-    id: 'gamejam',
-    code: '03',
-    title: 'İlk Game Jam Oyunum',
-    icon: 'Gamepad2',
-    accent: 'gold',
-    tagline: 'Featured Quest',
-    badge: 'ÖNE ÇIKAN',
-    summary:
-      'İlk katıldığım Game Jam\'de ekibimle sınırlı sürede geliştirdiğimiz oyunun vitrini, hikayesi ve ekran görüntüleri.',
-    stats: [
-      { label: 'Takım Çalışması', value: 85 },
-      { label: 'Hızlı Prototipleme', value: 70 },
-      { label: 'Oyun Programlama', value: 60 },
-    ],
-    highlights: ['48 saatte sıfırdan oyun', 'Oyna / indir bağlantıları'],
-  },
-  {
     id: 'lounge',
-    code: '04',
+    code: '01',
     title: 'Lounge',
     icon: 'Sofa',
     accent: 'mint',
     tagline: 'Profil & hobiler',
     summary:
-      'Hakkımda kısa özet, eğitim bilgilerim ve ekran dışındaki ilgi alanlarım: Cardistry ve CS Espor.',
+      'Hakkımda kısa özet, eğitim geçmişim ve ekran dışındaki ilgi alanlarım: Cardistry ve CS Espor.',
     stats: [
       { label: 'Merak', value: 90 },
       { label: 'Disiplin', value: 78 },
       { label: 'Takım Ruhu', value: 85 },
     ],
-    highlights: ['Haliç Üni — Bilgisayar Programcılığı', 'Cardistry · CS Espor'],
+    highlights: ['Haliç Üni · Haydarpaşa MTAL', 'Cardistry · forzaEF / forzAurora / futWIN'],
+  },
+  {
+    id: 'software',
+    code: '02',
+    title: 'Yazılım & Projeler',
+    icon: 'Code2',
+    accent: 'ice',
+    tagline: 'Diller & seviye durumu',
+    summary:
+      'Kullandığım yazılım dilleri, mevcut seviye dağılımım ve yakında eklenecek projelerim.',
+    stats: [
+      { label: 'C#', value: 68 },
+      { label: 'HTML', value: 47 },
+      { label: 'CSS', value: 33 },
+    ],
+    highlights: ['C#, HTML, CSS, SQL, JavaScript', 'Yeni projeler yakında'],
+  },
+  {
+    id: 'photography',
+    code: '03',
+    title: 'Fotoğrafçılık',
+    icon: 'Camera',
+    accent: 'rose',
+    tagline: 'Kadrajdaki hikayeler',
+    summary:
+      'Astrophotography, street, surreal ve landscape çekimlerim, mini retro kamera ve düzenleme seviyelerim.',
+    stats: [
+      { label: 'Adobe Lightroom', value: 73 },
+      { label: 'Adobe Photoshop', value: 48 },
+      { label: 'Kompozisyon', value: 75 },
+    ],
+    highlights: ['Astrophotography · Street · Surreal · Landscape', '@burakk.raf'],
+  },
+  {
+    id: 'gamejam',
+    code: '04',
+    title: 'İlk Game Jam Oyunum',
+    icon: 'Gamepad2',
+    accent: 'gold',
+    tagline: 'Yankı — Quest Jam 2026',
+    badge: 'ÖNE ÇIKAN',
+    summary:
+      'Quest Jam 2026\'da "Etki" temasıyla 48 saatte 2 kişi geliştirdiğimiz, ses dalgalı sonar mekaniğine sahip kaçış oyunu.',
+    stats: [
+      { label: 'Takım Çalışması', value: 85 },
+      { label: 'Hızlı Prototipleme', value: 75 },
+      { label: 'Unity / C#', value: 68 },
+    ],
+    highlights: ['Quest Jam 2026 · 48 Saat · Unity', 'itch.io üzerinde oynanabilir'],
   },
 ];
 
@@ -351,10 +329,10 @@ export const modes = [
  * -------------------------------------------------------------------------- */
 export const owlCompanion = {
   // Baykuşun adı
-  name: 'Pixel',
+  name: 'Voxel',
   // İsim altındaki kısa etiket
   subtitle: 'Lobi Baykuşu',
-  // Sevildiğinde rastgele/sırayla gösterilen kısa replikler
+  // Sevildiğinde sırayla gösterilen kısa replikler
   petMessages: [
     'Huu~ sevildim!',
     'Kanatlarım gıdıklandı!',
@@ -391,8 +369,8 @@ export const miniCameraConfig = {
   // Web kamerası kapalıyken stüdyo vizöründe gezilebilecek sahneler
   studioScenes: [
     { id: 'istanbul', label: 'İstanbul Gece', src: '/bg-istanbul.png' },
-    { id: 'kadikoy', label: 'Neon Gece', src: '/photos/photo-01.svg' },
-    { id: 'karakoy', label: 'Simetri', src: '/photos/photo-03.svg' },
-    { id: 'halic', label: 'Köprü Hatları', src: '/photos/photo-07.svg' },
+    { id: 'kadikoy', label: 'Gece Gökyüzü', src: '/photos/photo-01.svg' },
+    { id: 'karakoy', label: 'Şehir Hattı', src: '/photos/photo-03.svg' },
+    { id: 'halic', label: 'Samanyolu İzleri', src: '/photos/photo-07.svg' },
   ],
 };
