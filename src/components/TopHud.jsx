@@ -42,10 +42,10 @@ export default function TopHud({
   };
 
   return (
-    <header className="relative z-20 shrink-0 px-4 pt-3.5 sm:px-6 sm:pt-4">
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 border-b-2 border-border/80 pb-3 sm:pb-3.5">
+    <header className="relative z-20 shrink-0 px-3 pt-3.5 sm:px-6 sm:pt-4">
+      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-2 border-b-2 border-border/80 pb-3 sm:gap-3 sm:pb-3.5">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 sm:gap-x-2.5">
             <h1 className="whitespace-nowrap font-display text-[20px] font-bold leading-none text-ink sm:text-[26px]">
               <button
                 id="hud-name-egg"
@@ -62,7 +62,7 @@ export default function TopHud({
               </span>
             )}
             <span
-              className="inline-flex shrink-0 items-center gap-1.5 border border-border bg-deep/90 px-1.5 py-0.5 font-mono text-[11px] leading-none text-mint"
+              className="inline-flex shrink-0 items-center gap-1 border border-border bg-deep/90 px-1 py-0.5 font-mono text-[11px] leading-none text-mint sm:gap-1.5 sm:px-1.5"
               title={profile.availability}
             >
               <span className="size-1.5 animate-led-pulse bg-mint" aria-hidden="true" />
@@ -82,21 +82,7 @@ export default function TopHud({
           </p>
         </div>
 
-        <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Hızlı işlemler">
-          <button
-            id="hud-music-toggle"
-            type="button"
-            onClick={onToggleMusic}
-            className="btn-quiet hidden sm:inline-flex"
-            aria-pressed={musicOn}
-            aria-label={musicOn ? 'Müziği durdur' : 'Piksel müziği aç'}
-          >
-            <Music size={15} className={musicOn ? 'animate-pixel-hop text-gold' : 'text-mute'} />
-            <span className="hidden md:inline">Müzik</span>
-            {musicOn && (
-              <span className="size-1.5 animate-led-pulse bg-gold" aria-hidden="true" />
-            )}
-          </button>
+        <nav className="flex shrink-0 items-center gap-1 sm:gap-2" aria-label="Hızlı işlemler">
           <button
             id="hud-crt-toggle"
             type="button"
@@ -109,10 +95,21 @@ export default function TopHud({
             <span>CRT</span>
           </button>
           <button
+            id="hud-music-toggle"
+            type="button"
+            onClick={onToggleMusic}
+            className={`btn-quiet px-2.5 max-sm:px-1.5 ${musicOn ? 'border-gold/70' : ''}`}
+            aria-pressed={musicOn}
+            aria-label={musicOn ? 'Müziği durdur' : 'Piksel müziği aç'}
+            title={musicOn ? 'Müziği durdur' : 'Piksel müziği aç'}
+          >
+            <Music size={15} className={musicOn ? 'animate-pixel-hop text-gold' : 'text-mute'} />
+          </button>
+          <button
             id="hud-sound-toggle"
             type="button"
             onClick={onToggleSound}
-            className="btn-quiet max-sm:px-2"
+            className="btn-quiet max-sm:px-1.5"
             aria-pressed={soundOn}
             aria-label={soundOn ? 'Sesi kapat' : 'Sesi aç'}
           >
@@ -123,7 +120,7 @@ export default function TopHud({
             id="hud-cv-download"
             href={profile.cvUrl}
             download
-            className="btn-quiet max-sm:px-2"
+            className="btn-quiet max-sm:px-1.5"
             onClick={() => playSound('click')}
             aria-label="CV indir (PDF)"
           >
@@ -134,7 +131,7 @@ export default function TopHud({
             id="hud-contact"
             type="button"
             onClick={onContact}
-            className="btn-accent px-3 py-1.5 text-xs max-sm:px-2"
+            className="btn-accent px-3 py-1.5 text-xs max-sm:px-1.5"
             aria-label="İletişim"
           >
             <Mail size={15} />

@@ -309,8 +309,6 @@ export default function App() {
           eggsList={eggsList}
           eggsOpen={eggsOpen}
           onToggleEggs={toggleEggs}
-          musicOn={musicOn}
-          onToggleMusic={handleToggleMusic}
         />
       </div>
 
