@@ -20,29 +20,21 @@
   font-display: swap;
   size-adjust: 76%;
 }
-@font-face {
-  font-family: "MonocraftRetro";
-  src: url("./assets/fonts/Monocraft.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 62%;
-}
 
 /* =============================================================================
- *  TASARIM SİSTEMİ — Sade, sakin gece-moru piksel portfolyo
+ *  TASARIM SİSTEMİ — Sakin gece-moru retro konsol portfolyo
  * ========================================================================== */
 @theme {
   --color-void: #0b0816;        /* derin gece zemini */
   --color-deep: #110d1f;        /* gömme / ikincil yüzey */
   --color-panel: #171229;       /* ana sakin mat panel */
   --color-panel-hi: #221b3b;    /* hover / aktif yüzey */
-  --color-border: #2f264f;      /* ince ayırıcı kenarlık */
-  --color-neon: #6d28d9;        /* sakin derin mor vurgu (beyaz metinle >=6.5:1 kontrast) */
+  --color-border: #2f264f;      /* ayırıcı kenarlık */
+  --color-neon: #6d28d9;        /* ana mor vurgu (beyaz metinle >=6.5:1 kontrast) */
   --color-neon-hi: #7c3aed;     /* buton hover moru (>=5.7:1 kontrast) */
   --color-neon-ink: #b794f6;    /* koyu yüzeylerde açık mor ikon / kenarlık vurgusu */
-  --color-ice: #7dd3fc;         /* ikincil soğuk vurgu (durum, link) */
-  --color-gold: #fbbf24;        /* öne çıkan rozeti, başarım yıldızı, Game Jam vurgusu */
+  --color-ice: #7dd3fc;         /* ikincil soğuk vurgu (yazılım, link, CRT) */
+  --color-gold: #fbbf24;        /* başarım yıldızı, müzik ve Oyunlarım vurgusu */
   --color-mint: #6ee7b7;        /* hazır/online LED, tokluk barı, Lounge vurgusu */
   --color-rose: #f472b6;        /* baykuş kalpleri, Fotoğrafçılık vurgusu */
   --color-ink: #f3eff8;         /* sıcak kırık beyaz ana metin */
@@ -50,7 +42,6 @@
 
   --font-display: "Monocraft", ui-monospace, monospace;
   --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-retro: "MonocraftRetro", "Monocraft", ui-monospace, monospace;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
@@ -77,7 +68,6 @@
   }
   /* Monocraft kodlama ligatürlerini kapat */
   .font-display,
-  .font-retro,
   h1,
   h2,
   h3,
@@ -99,8 +89,7 @@
 
 @layer components {
   /* Retro konsol panel yüzeyi */
-  .console-panel,
-  .surface {
+  .console-panel {
     background: rgb(23 18 41 / 0.93);
     border: 2px solid var(--color-border);
     box-shadow:

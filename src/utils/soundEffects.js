@@ -102,11 +102,6 @@ const presets = {
     tone({ from: 660, duration: 0.07, type: 'sine', gain: 0.04 });
     tone({ from: 990, duration: 0.09, type: 'sine', gain: 0.035, delay: 0.06 });
   },
-  // Eski uyumluluk için hafif tatlı tını
-  cat: () => {
-    tone({ from: 620, to: 880, duration: 0.09, type: 'triangle', gain: 0.035 });
-    tone({ from: 880, to: 720, duration: 0.11, type: 'sine', gain: 0.03, delay: 0.08 });
-  },
   // Baykuş "huu-huu" sesi (sevildiğinde)
   hoot: () => {
     tone({ from: 520, to: 430, duration: 0.11, type: 'triangle', gain: 0.045 });

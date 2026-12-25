@@ -280,7 +280,7 @@ function resumeInternal() {
   }
 }
 
-export function startMusic() {
+function startMusic() {
   wantPlaying = true;
   bindVisibility();
   resumeInternal();
@@ -304,10 +304,5 @@ export function stopMusic() {
 }
 
 export function toggleMusic() {
-  if (wantPlaying) return stopMusic();
-  return startMusic();
-}
-
-export function isMusicPlaying() {
-  return wantPlaying;
+  return wantPlaying ? stopMusic() : startMusic();
 }

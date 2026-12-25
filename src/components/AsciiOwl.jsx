@@ -58,19 +58,53 @@ function saveOwlState(state) {
   }
 }
 
+function getInitialMessage(stats) {
+  if (stats.hunger <= 30) return owlCompanion.hungryMessage;
+  if (stats.affection <= 30) return owlCompanion.lonelyMessage;
+  return 'Huu! Beni sev veya besle.';
+}
+
+/** 5 parçalı küçük ihtiyaç göstergesi (Tokluk / Sevgi). */
+function OwlMeter({ id, label, value, icon: Icon, iconClass, fillClass }) {
+  const filled = Math.round((value / 100) * TOTAL_SEGMENTS);
+  return (
+    <div className="flex items-center gap-1.5" title={`${label}: %${value}`}>
+      <Icon size={11} className={`shrink-0 ${iconClass}`} />
+      <div
+        id={id}
+        className="grid flex-1 grid-cols-5 gap-0.5"
+        role="meter"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={value}
+      >
+        {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => (
+          <span
+            key={i}
+            className={`h-1.5 ${
+              i < filled
+                ? `${fillClass} shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]`
+                : 'border border-border/70 bg-deep'
+            }`}
+          />
+        ))}
+      </div>
+      <span className="w-7 text-right font-mono text-[11px] leading-none tabular-nums text-mute">
+        {value}%
+      </span>
+    </div>
+  );
+}
+
 /**
  * Lobide yaşayan, zamanla acıkan ve ilgi isteyen ASCII baykuş maskotu.
  */
 export default function AsciiOwl({ konamiActive = false, isBestFriend = false, onUnlockEgg }) {
   const [stats, setStats] = useState(loadOwlState);
-  const [mood, setMood] = useState('idle'); // 'idle' | 'blink' | 'happy' | 'eating' | 'sleepy'
+  const [mood, setMood] = useState('idle');
   const [frame, setFrame] = useState(0);
-  const [message, setMessage] = useState(() => {
-    const initial = loadOwlState();
-    if (initial.hunger <= 30) return owlCompanion.hungryMessage;
-    if (initial.affection <= 30) return owlCompanion.lonelyMessage;
-    return 'Huu! Beni sev veya besle.';
-  });
+  const [message, setMessage] = useState(() => getInitialMessage(stats));
   const [particles, setParticles] = useState([]);
 
   const moodTimerRef = useRef(null);
@@ -93,7 +127,6 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     if (sleepTimerRef.current) clearTimeout(sleepTimerRef.current);
     sleepTimerRef.current = setTimeout(() => {
       const s = statsRef.current;
-      // Aç veya ilgi bekliyorsa uyumasın, bakım istesin
       if (s.hunger > 30 && s.affection > 30) {
         setMood('sleepy');
         setMessage(owlCompanion.sleepMessage);
@@ -101,7 +134,6 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     }, 60000);
   };
 
-  // İlk uyku zamanlayıcısı ve temizlik
   useEffect(() => {
     scheduleSleep();
     return () => {
@@ -157,9 +189,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
   useEffect(() => {
     if (!konamiActive && mood !== 'eating' && mood !== 'sleepy') return;
     const speed = konamiActive ? 260 : mood === 'eating' ? 220 : 900;
-    const interval = setInterval(() => {
-      setFrame((f) => (f + 1) % 2);
-    }, speed);
+    const interval = setInterval(() => setFrame((f) => (f + 1) % 2), speed);
     return () => clearInterval(interval);
   }, [mood, konamiActive]);
 
@@ -173,6 +203,11 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     }, 900);
   };
 
+  const resetMoodLater = (ms) => {
+    if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
+    moodTimerRef.current = setTimeout(() => setMood('idle'), ms);
+  };
+
   const checkUnlock = (nextStats) => {
     if ((nextStats.pets >= 1 && nextStats.feeds >= 1) || nextStats.pets + nextStats.feeds >= 3) {
       onUnlockEgg?.('owl', `${owlCompanion.name} seni çok sevdi!`);
@@ -181,7 +216,6 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
 
   const handlePet = () => {
     const curr = statsRef.current;
-    const wasFullLove = curr.affection >= 100;
     const nextStats = {
       ...curr,
       affection: Math.min(100, curr.affection + 18),
@@ -191,7 +225,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     setStats(nextStats);
     saveOwlState(nextStats);
 
-    if (wasFullLove) {
+    if (curr.affection >= 100) {
       setMessage(owlCompanion.lovedMessage);
     } else {
       const msgs = owlCompanion.petMessages;
@@ -202,9 +236,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     setMood('happy');
     spawnParticle('heart');
     playSound('hoot');
-
-    if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
-    moodTimerRef.current = setTimeout(() => setMood('idle'), 1600);
+    resetMoodLater(1600);
     scheduleSleep();
     checkUnlock(nextStats);
   };
@@ -216,8 +248,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
       setMood('happy');
       spawnParticle('sparkle');
       playSound('hoot');
-      if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
-      moodTimerRef.current = setTimeout(() => setMood('idle'), 1400);
+      resetMoodLater(1400);
       scheduleSleep();
       return;
     }
@@ -240,9 +271,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
     setMood('eating');
     spawnParticle('nom');
     playSound('feed');
-
-    if (moodTimerRef.current) clearTimeout(moodTimerRef.current);
-    moodTimerRef.current = setTimeout(() => setMood('idle'), 1500);
+    resetMoodLater(1500);
     scheduleSleep();
     checkUnlock(nextStats);
   };
@@ -264,15 +293,28 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
               ? OWL_ART.lonely
               : OWL_ART[mood] || OWL_ART.idle;
 
-  const hungerSegments = Math.round((stats.hunger / 100) * TOTAL_SEGMENTS);
-  const loveSegments = Math.round((stats.affection / 100) * TOTAL_SEGMENTS);
-
   const hungerColor =
     stats.hunger >= 60 ? 'bg-mint' : stats.hunger >= 31 ? 'bg-gold' : 'bg-rose';
   const loveColor =
     stats.affection >= 60 ? 'bg-rose' : stats.affection >= 31 ? 'bg-gold' : 'bg-mute';
 
-  const displayMessage = konamiActive ? owlCompanion.partyMessage : message;
+  const spriteTone =
+    konamiActive || mood === 'happy' || isHungry
+      ? 'text-gold'
+      : mood === 'eating'
+        ? 'text-mint'
+        : isLonely
+          ? 'text-rose'
+          : 'text-neon-ink';
+
+  const messageTone =
+    konamiActive || isHungry
+      ? 'text-gold'
+      : isLonely
+        ? 'text-rose'
+        : mood === 'happy' || mood === 'eating'
+          ? 'text-ice'
+          : 'text-mute';
 
   return (
     <aside
@@ -287,17 +329,7 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
           onClick={handlePet}
           title={`${owlCompanion.name}'i sev`}
           aria-label={`${owlCompanion.name}'i sev`}
-          className={`block border border-border/80 bg-deep px-2 py-1 text-left outline-none transition-colors hover:border-neon-ink/70 ${
-            konamiActive || mood === 'happy'
-              ? 'text-gold'
-              : mood === 'eating'
-                ? 'text-mint'
-                : isHungry
-                  ? 'text-gold'
-                  : isLonely
-                    ? 'text-rose'
-                    : 'text-neon-ink'
-          }`}
+          className={`block border border-border/80 bg-deep px-2 py-1 text-left outline-none transition-colors hover:border-neon-ink/70 ${spriteTone}`}
         >
           <pre
             className={`font-mono text-[12px] leading-[1.12] whitespace-pre select-none ${
@@ -308,7 +340,6 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
           </pre>
         </button>
 
-        {/* Uçuşan kalp / kırıntı efektleri */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-1 h-0">
           {particles.map((p) => (
             <span
@@ -364,78 +395,28 @@ export default function AsciiOwl({ konamiActive = false, isBestFriend = false, o
           </div>
         </div>
 
-        <p
-          id="owl-message"
-          className={`truncate font-mono text-[11px] ${
-            konamiActive || isHungry
-              ? 'text-gold'
-              : isLonely
-                ? 'text-rose'
-                : mood === 'happy' || mood === 'eating'
-                  ? 'text-ice'
-                  : 'text-mute'
-          }`}
-          aria-live="polite"
-        >
-          {displayMessage}
+        <p id="owl-message" className={`truncate font-mono text-[11px] ${messageTone}`} aria-live="polite">
+          {konamiActive ? owlCompanion.partyMessage : message}
         </p>
 
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          {/* Çift mini bar: Tokluk & Sevgi */}
           <div className="flex min-w-[130px] flex-1 flex-col gap-1">
-            <div className="flex items-center gap-1.5" title={`Tokluk: %${stats.hunger}`}>
-              <Apple size={11} className="shrink-0 text-mint" />
-              <div
-                id="owl-hunger-bar"
-                className="grid flex-1 grid-cols-5 gap-0.5"
-                role="meter"
-                aria-label="Tokluk"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={stats.hunger}
-              >
-                {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-1.5 ${
-                      i < hungerSegments
-                        ? `${hungerColor} shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]`
-                        : 'border border-border/70 bg-deep'
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="w-7 text-right font-mono text-[11px] leading-none tabular-nums text-mute">
-                {stats.hunger}%
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1.5" title={`Sevgi: %${stats.affection}`}>
-              <Heart size={11} className="shrink-0 text-rose" />
-              <div
-                id="owl-affection-bar"
-                className="grid flex-1 grid-cols-5 gap-0.5"
-                role="meter"
-                aria-label="Sevgi"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={stats.affection}
-              >
-                {Array.from({ length: TOTAL_SEGMENTS }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`h-1.5 ${
-                      i < loveSegments
-                        ? `${loveColor} shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]`
-                        : 'border border-border/70 bg-deep'
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="w-7 text-right font-mono text-[11px] leading-none tabular-nums text-mute">
-                {stats.affection}%
-              </span>
-            </div>
+            <OwlMeter
+              id="owl-hunger-bar"
+              label="Tokluk"
+              value={stats.hunger}
+              icon={Apple}
+              iconClass="text-mint"
+              fillClass={hungerColor}
+            />
+            <OwlMeter
+              id="owl-affection-bar"
+              label="Sevgi"
+              value={stats.affection}
+              icon={Heart}
+              iconClass="text-rose"
+              fillClass={loveColor}
+            />
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">

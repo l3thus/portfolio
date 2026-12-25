@@ -18,7 +18,7 @@ const HOBBY_ACCENT = {
   'cs-esports': 'text-ice border-ice/45',
 };
 
-/** 04 // Lounge — Profil, eğitim ve hobiler */
+/** 01 // Lounge — Profil, eğitim ve hobiler */
 export default function LoungeView({ eggsFound = 0, eggsTotal = 3 }) {
   const links = socials.filter((s) => s.url);
 

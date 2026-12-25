@@ -1,36 +1,16 @@
+import ActionLink from './ActionLink';
 import SkillBar from './SkillBar';
 import SmartImage from './SmartImage';
 import { projects, skills } from '../data/portfolioData';
-import { icons, getIcon } from '../utils/icons';
+import { icons } from '../utils/icons';
 
-const Github = getIcon('Github');
-const { ExternalLink, Folder, Terminal } = icons;
+const { ExternalLink, Folder, Github, Terminal } = icons;
 
-function LinkAction({ href, icon: Icon, children, primary }) {
-  if (!href) {
-    return (
-      <span className="inline-flex cursor-not-allowed items-center gap-1.5 border border-border/50 px-3 py-1.5 font-display text-xs text-mute/50">
-        <Icon size={14} /> {children}
-      </span>
-    );
-  }
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={primary ? 'btn-accent px-3 py-1.5 text-xs' : 'btn-quiet'}
-    >
-      <Icon size={14} /> {children}
-    </a>
-  );
-}
-
-/** 01 // Yazılım & Projeler */
+/** 02 // Yazılım & Projeler */
 export default function SoftwareView() {
   return (
     <div className="space-y-12">
-      {/* Yetenekler */}
+      {/* Yazılım dilleri */}
       <section aria-labelledby="sw-skills">
         <h3 id="sw-skills" className="flex items-center gap-2 font-display text-base font-bold text-ink">
           <Terminal size={16} className="text-ice" />
@@ -53,7 +33,7 @@ export default function SoftwareView() {
         )}
       </section>
 
-      {/* Projeler — düz ayırıcılı liste */}
+      {/* Projeler */}
       <section aria-labelledby="sw-projects" className="border-t border-border/70 pt-10">
         <div className="flex items-baseline justify-between gap-4">
           <h3 id="sw-projects" className="flex items-center gap-2 font-display text-base font-bold text-ink">
@@ -93,12 +73,12 @@ export default function SoftwareView() {
                     ))}
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <LinkAction href={p.github} icon={Github}>
+                    <ActionLink href={p.github} icon={Github} size="sm">
                       GitHub
-                    </LinkAction>
-                    <LinkAction href={p.demo} icon={ExternalLink} primary>
+                    </ActionLink>
+                    <ActionLink href={p.demo} icon={ExternalLink} size="sm" primary>
                       Canlı Demo
-                    </LinkAction>
+                    </ActionLink>
                   </div>
                 </div>
               </li>

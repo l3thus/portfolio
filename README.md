@@ -1,16 +1,24 @@
-# React + Vite
+# burak-yucel.com.tr
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Burak Yücel için **retro oyun konsolu** konseptinde hazırlanmış kişisel portfolyo ve CV uygulaması.
 
-Currently, two official plugins are available:
+## Özellikler
+- **Lobi & Klavye Kontrolü:** `↑` / `↓` ile bölüm seçimi, `Enter` ile açma, `Esc` ve tarayıcı **Geri** tuşu ile katmanlar arası dönüş.
+- **Bölümler:** `01 Lounge`, `02 Yazılım & Projeler`, `03 Fotoğrafçılık` (kategori filtreli galeri, tam ekran Lightbox ve etkileşimli Mini Retro Kamera), `04 Oyunlarım`.
+- **ASCII Baykuş (`Voxel`):** Zamanla acıkan ve ilgi isteyen, `localStorage` destekli lobi dostu.
+- **8-Bit Müzik & UI Sesleri:** Web Audio API ile sıfırdan üretilen chiptune melodi ve hafif arayüz sesleri.
+- **CRT Filtresi & Gizli Başarımlar:** İsteğe bağlı CRT tarama çizgileri ve Konami kodu (`↑↑↓↓←→←→BA`) dahil 3 gizli başarım.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Geliştirme
+```bash
+npm install
+npm run dev      # geliştirme sunucusu
+npm run build    # üretim derlemesi (dist/)
+npm run lint     # oxlint kontrolü
+```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## İçerik Güncelleme
+- Tüm metinler, projeler, oyunlar, linkler ve yetenek seviyeleri: `src/data/portfolioData.js`
+- Galeri fotoğrafları: `public/photos/`
+- Oyun kapak ve ekran görüntüleri: `public/gamejam/`
+- PDF CV: `public/cv/Burak_Yucel_CV.pdf`

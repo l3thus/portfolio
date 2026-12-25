@@ -1,25 +1,33 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import Background from './components/Background';
-import TopHud from './components/TopHud';
-import ModeSelector from './components/ModeSelector';
-import InspectorPanel from './components/InspectorPanel';
 import AsciiOwl from './components/AsciiOwl';
-import HintBar from './components/HintBar';
-import SectionModal from './components/SectionModal';
+import Background from './components/Background';
 import ContactModal from './components/ContactModal';
-import Lightbox from './components/Lightbox';
-import PixelConfetti from './components/PixelConfetti';
-import SoftwareView from './components/SoftwareView';
-import PhotographyView from './components/PhotographyView';
 import GameJamView from './components/GameJamView';
+import HintBar from './components/HintBar';
+import InspectorPanel from './components/InspectorPanel';
+import Lightbox from './components/Lightbox';
 import LoungeView from './components/LoungeView';
+import ModeSelector from './components/ModeSelector';
+import PhotographyView from './components/PhotographyView';
+import PixelConfetti from './components/PixelConfetti';
+import SectionModal from './components/SectionModal';
+import SoftwareView from './components/SoftwareView';
+import TopHud from './components/TopHud';
 import { modes, profile } from './data/portfolioData';
 import { useEasterEggs } from './hooks/useEasterEggs';
-import { isSoundEnabled, playSound, setSoundEnabled } from './utils/soundEffects';
+import { useModalHistory } from './hooks/useModalHistory';
 import { stopMusic, toggleMusic as toggleChiptuneMusic } from './utils/chiptuneMusic';
+import { isSoundEnabled, playSound, setSoundEnabled } from './utils/soundEffects';
 
 const CRT_KEY = 'portfolio:crt';
+
+const VIEWS = {
+  software: SoftwareView,
+  photography: PhotographyView,
+  gamejam: GameJamView,
+  lounge: LoungeView,
+};
 
 function loadCrt() {
   try {
@@ -28,14 +36,6 @@ function loadCrt() {
     return true;
   }
 }
-
-// Mod id'si → bölüm bileşeni
-const VIEWS = {
-  software: SoftwareView,
-  photography: PhotographyView,
-  gamejam: GameJamView,
-  lounge: LoungeView,
-};
 
 export default function App() {
   const [selected, setSelected] = useState(0);
@@ -48,10 +48,6 @@ export default function App() {
   const [eggsOpen, setEggsOpen] = useState(false);
 
   const cardRefs = useRef([]);
-  const historyDepthRef = useRef(0);
-  const suppressPopRef = useRef(0);
-
-  // popstate içinde en güncel state'e erişmek için ref aynaları
   const stateRef = useRef({ lightbox, contactOpen, openIndex, eggsOpen });
   useEffect(() => {
     stateRef.current = { lightbox, contactOpen, openIndex, eggsOpen };
@@ -59,32 +55,29 @@ export default function App() {
 
   const { found, total, eggsList, toast, konamiActive, unlockEgg } = useEasterEggs();
 
-  // Sayfa ilk yüklendiğinde kalmış hash varsa temizle; çıkışta müziği kapat
-  useEffect(() => {
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-    return () => {
-      stopMusic();
-    };
-  }, []);
+  useEffect(() => () => { stopMusic(); }, []);
 
-  const pushLayer = useCallback((hash) => {
-    historyDepthRef.current += 1;
-    window.history.pushState({ depth: historyDepthRef.current }, '', hash);
-  }, []);
-
-  const replaceLayer = useCallback((hash) => {
-    window.history.replaceState({ depth: historyDepthRef.current }, '', hash);
-  }, []);
-
-  const popLayer = useCallback(() => {
-    if (historyDepthRef.current > 0) {
-      historyDepthRef.current -= 1;
-      suppressPopRef.current += 1;
-      window.history.back();
+  // Tarayıcı Geri tuşuna basıldığında en üstteki açık katmanı kapatır
+  const handleBrowserBack = useCallback(() => {
+    const curr = stateRef.current;
+    if (curr.lightbox) {
+      setLightbox(null);
+      playSound('back');
+    } else if (curr.contactOpen) {
+      setContactOpen(false);
+      playSound('back');
+    } else if (curr.openIndex !== null) {
+      const prev = curr.openIndex;
+      setOpenIndex(null);
+      playSound('back');
+      requestAnimationFrame(() => cardRefs.current[prev]?.focus({ preventScroll: true }));
+    } else if (curr.eggsOpen) {
+      setEggsOpen(false);
+      playSound('back');
     }
   }, []);
+
+  const { pushLayer, replaceLayer, popLayer } = useModalHistory(handleBrowserBack);
 
   const select = useCallback(
     (i) => {
@@ -165,8 +158,7 @@ export default function App() {
   }, [crtOn]);
 
   const toggleEggs = useCallback(() => {
-    const currentlyOpen = stateRef.current.eggsOpen;
-    if (currentlyOpen) {
+    if (stateRef.current.eggsOpen) {
       setEggsOpen(false);
       popLayer();
       playSound('back');
@@ -195,46 +187,8 @@ export default function App() {
     playSound('back');
   }, [popLayer]);
 
-  /* ---------------- Tarayıcı Geri Tuşu (History API) ---------------- */
-  useEffect(() => {
-    const onPopState = () => {
-      if (suppressPopRef.current > 0) {
-        suppressPopRef.current -= 1;
-        return;
-      }
-
-      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
-      const curr = stateRef.current;
-
-      if (curr.lightbox) {
-        setLightbox(null);
-        playSound('back');
-        return;
-      }
-      if (curr.contactOpen) {
-        setContactOpen(false);
-        playSound('back');
-        return;
-      }
-      if (curr.openIndex !== null) {
-        const prev = curr.openIndex;
-        setOpenIndex(null);
-        playSound('back');
-        requestAnimationFrame(() => cardRefs.current[prev]?.focus({ preventScroll: true }));
-        return;
-      }
-      if (curr.eggsOpen) {
-        setEggsOpen(false);
-        playSound('back');
-      }
-    };
-
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
   /* ---------------- Global klavye kontrolleri ----------------
-   * Öncelik sırası: Lightbox → İletişim modalı → Açık bölüm → Başarımlar çekmecesi → Lobi */
+   * Öncelik: Lightbox → İletişim → Açık bölüm → Başarımlar → Lobi */
   useEffect(() => {
     const onKey = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -270,8 +224,10 @@ export default function App() {
         }
       } else if (e.key === 'Enter') {
         if (e.repeat) return;
-        const t = e.target;
-        const isOtherControl = Boolean(t.closest?.('button, a, input, textarea, select') && !t.closest?.('[data-mode-card]'));
+        const isOtherControl = Boolean(
+          e.target.closest?.('button, a, input, textarea, select') &&
+            !e.target.closest?.('[data-mode-card]')
+        );
         if (isOtherControl) return;
         e.preventDefault();
         e.stopPropagation();
@@ -280,7 +236,20 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox, contactOpen, openIndex, eggsOpen, selected, select, openSection, closeSection, closeContact, closeLightbox, stepLightbox, popLayer]);
+  }, [
+    lightbox,
+    contactOpen,
+    openIndex,
+    eggsOpen,
+    selected,
+    select,
+    openSection,
+    closeSection,
+    closeContact,
+    closeLightbox,
+    stepLightbox,
+    popLayer,
+  ]);
 
   const overlayOpen = openIndex !== null || contactOpen || !!lightbox;
   useEffect(() => {

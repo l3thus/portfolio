@@ -1,32 +1,9 @@
+import ActionLink from './ActionLink';
 import SmartImage from './SmartImage';
-import { icons, getIcon } from '../utils/icons';
+import { icons } from '../utils/icons';
 import { games } from '../data/portfolioData';
 
-const Github = getIcon('Github');
-const { Play, Download, Expand, Trophy, Star } = icons;
-
-function ActionLink({ href, icon: Icon, children, primary }) {
-  if (!href) {
-    return (
-      <span
-        className="inline-flex cursor-not-allowed items-center gap-2 border border-border/50 px-4 py-2 font-display text-sm text-mute/50"
-        title="Link yakında eklenecek"
-      >
-        <Icon size={15} /> {children}
-      </span>
-    );
-  }
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className={primary ? 'btn-accent' : 'btn-quiet px-4 py-2 text-sm'}
-    >
-      <Icon size={15} /> {children}
-    </a>
-  );
-}
+const { Download, Expand, Github, Play, Star, Trophy } = icons;
 
 /** 04 // Oyunlarım — Game jam ve kişisel oyunların vitrini */
 export default function GameJamView({ onOpenLightbox }) {
