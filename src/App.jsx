@@ -17,6 +17,7 @@ import LoungeView from './components/LoungeView';
 import { modes, profile } from './data/portfolioData';
 import { useEasterEggs } from './hooks/useEasterEggs';
 import { isSoundEnabled, playSound, setSoundEnabled } from './utils/soundEffects';
+import { stopMusic, toggleMusic as toggleChiptuneMusic } from './utils/chiptuneMusic';
 
 const CRT_KEY = 'portfolio:crt';
 
@@ -42,11 +43,48 @@ export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [lightbox, setLightbox] = useState(null); // { images, index, dir }
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
+  const [musicOn, setMusicOn] = useState(false);
   const [crtOn, setCrtOn] = useState(loadCrt);
   const [eggsOpen, setEggsOpen] = useState(false);
+
   const cardRefs = useRef([]);
+  const historyDepthRef = useRef(0);
+  const suppressPopRef = useRef(0);
+
+  // popstate içinde en güncel state'e erişmek için ref aynaları
+  const stateRef = useRef({ lightbox, contactOpen, openIndex, eggsOpen });
+  useEffect(() => {
+    stateRef.current = { lightbox, contactOpen, openIndex, eggsOpen };
+  }, [lightbox, contactOpen, openIndex, eggsOpen]);
 
   const { found, total, eggsList, toast, konamiActive, unlockEgg } = useEasterEggs();
+
+  // Sayfa ilk yüklendiğinde kalmış hash varsa temizle; çıkışta müziği kapat
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    return () => {
+      stopMusic();
+    };
+  }, []);
+
+  const pushLayer = useCallback((hash) => {
+    historyDepthRef.current += 1;
+    window.history.pushState({ depth: historyDepthRef.current }, '', hash);
+  }, []);
+
+  const replaceLayer = useCallback((hash) => {
+    window.history.replaceState({ depth: historyDepthRef.current }, '', hash);
+  }, []);
+
+  const popLayer = useCallback(() => {
+    if (historyDepthRef.current > 0) {
+      historyDepthRef.current -= 1;
+      suppressPopRef.current += 1;
+      window.history.back();
+    }
+  }, []);
 
   const select = useCallback(
     (i) => {
@@ -57,25 +95,39 @@ export default function App() {
     [selected]
   );
 
-  const openSection = useCallback((i) => {
-    setEggsOpen(false);
-    setSelected(i);
-    setOpenIndex(i);
-    playSound('open');
-  }, []);
+  const openSection = useCallback(
+    (i) => {
+      const hash = `#${modes[i].id}`;
+      if (stateRef.current.eggsOpen) {
+        setEggsOpen(false);
+        replaceLayer(hash);
+      } else {
+        pushLayer(hash);
+      }
+      setSelected(i);
+      setOpenIndex(i);
+      playSound('open');
+    },
+    [pushLayer, replaceLayer]
+  );
 
   const closeSection = useCallback(() => {
-    const prev = openIndex;
+    const prev = stateRef.current.openIndex;
     if (prev === null) return;
     playSound('back');
     setOpenIndex(null);
+    popLayer();
     requestAnimationFrame(() => cardRefs.current[prev]?.focus({ preventScroll: true }));
-  }, [openIndex]);
+  }, [popLayer]);
 
-  const openLightbox = useCallback((images, index) => {
-    setLightbox({ images, index, dir: 0 });
-    playSound('click');
-  }, []);
+  const openLightbox = useCallback(
+    (images, index) => {
+      pushLayer('#foto');
+      setLightbox({ images, index, dir: 0 });
+      playSound('click');
+    },
+    [pushLayer]
+  );
 
   const stepLightbox = useCallback((delta) => {
     playSound('hover');
@@ -87,12 +139,18 @@ export default function App() {
   }, []);
 
   const closeLightbox = useCallback(() => {
+    if (!stateRef.current.lightbox) return;
     setLightbox(null);
+    popLayer();
     playSound('back');
-  }, []);
+  }, [popLayer]);
 
   const toggleSound = useCallback(() => {
     setSoundOn(setSoundEnabled(!isSoundEnabled()));
+  }, []);
+
+  const handleToggleMusic = useCallback(() => {
+    setMusicOn(toggleChiptuneMusic());
   }, []);
 
   const toggleCrt = useCallback(() => {
@@ -107,19 +165,72 @@ export default function App() {
   }, [crtOn]);
 
   const toggleEggs = useCallback(() => {
-    setEggsOpen((o) => !o);
-    playSound('click');
-  }, []);
+    const currentlyOpen = stateRef.current.eggsOpen;
+    if (currentlyOpen) {
+      setEggsOpen(false);
+      popLayer();
+      playSound('back');
+    } else {
+      pushLayer('#basarimlar');
+      setEggsOpen(true);
+      playSound('click');
+    }
+  }, [pushLayer, popLayer]);
 
   const openContact = useCallback(() => {
-    setEggsOpen(false);
+    if (stateRef.current.eggsOpen) {
+      setEggsOpen(false);
+      replaceLayer('#iletisim');
+    } else {
+      pushLayer('#iletisim');
+    }
     setContactOpen(true);
     playSound('open');
-  }, []);
+  }, [pushLayer, replaceLayer]);
 
   const closeContact = useCallback(() => {
+    if (!stateRef.current.contactOpen) return;
     setContactOpen(false);
+    popLayer();
     playSound('back');
+  }, [popLayer]);
+
+  /* ---------------- Tarayıcı Geri Tuşu (History API) ---------------- */
+  useEffect(() => {
+    const onPopState = () => {
+      if (suppressPopRef.current > 0) {
+        suppressPopRef.current -= 1;
+        return;
+      }
+
+      historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
+      const curr = stateRef.current;
+
+      if (curr.lightbox) {
+        setLightbox(null);
+        playSound('back');
+        return;
+      }
+      if (curr.contactOpen) {
+        setContactOpen(false);
+        playSound('back');
+        return;
+      }
+      if (curr.openIndex !== null) {
+        const prev = curr.openIndex;
+        setOpenIndex(null);
+        playSound('back');
+        requestAnimationFrame(() => cardRefs.current[prev]?.focus({ preventScroll: true }));
+        return;
+      }
+      if (curr.eggsOpen) {
+        setEggsOpen(false);
+        playSound('back');
+      }
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   /* ---------------- Global klavye kontrolleri ----------------
@@ -144,6 +255,7 @@ export default function App() {
       }
       if (eggsOpen && e.key === 'Escape') {
         setEggsOpen(false);
+        popLayer();
         playSound('back');
         return;
       }
@@ -168,7 +280,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox, contactOpen, openIndex, eggsOpen, selected, select, openSection, closeSection, closeContact, closeLightbox, stepLightbox]);
+  }, [lightbox, contactOpen, openIndex, eggsOpen, selected, select, openSection, closeSection, closeContact, closeLightbox, stepLightbox, popLayer]);
 
   const overlayOpen = openIndex !== null || contactOpen || !!lightbox;
   useEffect(() => {
@@ -188,6 +300,8 @@ export default function App() {
         <TopHud
           soundOn={soundOn}
           onToggleSound={toggleSound}
+          musicOn={musicOn}
+          onToggleMusic={handleToggleMusic}
           crtOn={crtOn}
           onToggleCrt={toggleCrt}
           onContact={openContact}
@@ -226,6 +340,8 @@ export default function App() {
           eggsList={eggsList}
           eggsOpen={eggsOpen}
           onToggleEggs={toggleEggs}
+          musicOn={musicOn}
+          onToggleMusic={handleToggleMusic}
         />
       </div>
 

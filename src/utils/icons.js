@@ -51,6 +51,7 @@ import {
   Zap,
   Moon,
   Terminal,
+  Music,
 } from 'pixelarticons/react';
 
 function wrap(IconComponent) {
@@ -120,6 +121,7 @@ export const icons = {
   Zap: wrap(Zap),
   Moon: wrap(Moon),
   Terminal: wrap(Terminal),
+  Music: wrap(Music),
 };
 
 export function getIcon(name) {

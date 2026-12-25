@@ -112,10 +112,46 @@ export const skills = {
 
 /* -----------------------------------------------------------------------------
  *  4) YAZILIM PROJELERİ — "02 // YAZILIM & PROJELER" bölümü
- *  Yeni proje eklemek için bir nesneyi listenin içine ekle:
- *  { id, title, year, status, description, tags: [], github, demo, image }
+ *  Yeni proje eklemek için bir nesneyi kopyalayıp listenin sonuna yapıştır.
  * -------------------------------------------------------------------------- */
-export const projects = [];
+export const projects = [
+  {
+    id: 'portfolio',
+    title: 'burak-yucel.com.tr',
+    year: '2026',
+    status: 'YAYINDA',
+    description:
+      'Retro oyun konsolu havasında kişisel portfolyo ve CV sitesi. Klavye kontrolü, ASCII baykuş Voxel, mini retro kamera, 8-bit müzik ve gizli başarımlar içeriyor.',
+    tags: ['JavaScript', 'HTML', 'CSS', 'Vite'],
+    github: 'https://github.com/l3thus/portfolio',
+    demo: 'https://burak-yucel.com.tr',
+    image: '/bg-istanbul.png',
+  },
+  {
+    id: 'yanki-gamejam',
+    title: 'Yankı — Quest Jam',
+    year: '2026',
+    status: 'TAMAMLANDI',
+    description:
+      'Quest Jam 2026 için 2 kişilik ekiple 48 saatte geliştirdiğimiz kaçış oyunu. Yarasalardan ilham alan ses dalgalı sonar mekaniğiyle karanlıkta yol bulmaya dayanıyor.',
+    tags: ['C#', 'Unity', 'Game Jam'],
+    github: 'https://github.com/yigitefebay88/Gamejamproject',
+    demo: 'https://l3thus.itch.io/yanki',
+    image: '/gamejam/cover.svg',
+  },
+  {
+    id: 'codex',
+    title: 'Codex',
+    year: '2026',
+    status: 'GELİŞTİRİLİYOR',
+    description:
+      'Yeni şeyler öğrenirken tuttuğum küçük kod denemeleri, pratikler ve kişisel çalışma notları için açtığım GitHub deposu.',
+    tags: ['Kod Denemeleri', 'Pratik'],
+    github: 'https://github.com/l3thus/codex',
+    demo: '',
+    image: '',
+  },
+];
 
 /* -----------------------------------------------------------------------------
  *  5) FOTOĞRAFÇILIK — "03 // FOTOĞRAFÇILIK" bölümü
@@ -131,16 +167,12 @@ export const photography = {
   instagramUrl: 'https://www.instagram.com/burakk.raf?avpt=aGtsMnNkYnBqMWZ2',
   // Filtre butonları ("Tümü" otomatik eklenir, buraya yazma)
   categories: ['Astrophotography', 'Street', 'Surreal', 'Landscape'],
-  // Galeri listesi (kendi fotoğraflarını public/photos/ içine ekleyip buradan güncelle)
+  // Galeri listesi (geçici önizlemeler — @burakk.raf fotoğrafların hazır olunca public/photos/ içine atıp güncelle)
   photos: [
-    { src: '/photos/photo-01.svg', title: 'Gece Gökyüzü', category: 'Astrophotography', location: 'İstanbul', meta: '24mm · f/1.8 · 15s · ISO 1600' },
-    { src: '/photos/photo-05.svg', title: 'Yağmurlu Cadde', category: 'Street', location: 'Beyoğlu', meta: '35mm · f/2.8 · 1/80s · ISO 800' },
-    { src: '/photos/photo-02.svg', title: 'Rüya Katmanı', category: 'Surreal', location: 'Stüdyo', meta: '50mm · f/2 · 1/200s · ISO 200' },
-    { src: '/photos/photo-04.svg', title: 'Sis ve Orman', category: 'Landscape', location: 'Belgrad Ormanı', meta: '50mm · f/4 · 1/125s · ISO 400' },
-    { src: '/photos/photo-03.svg', title: 'Şehir Hattı', category: 'Street', location: 'Karaköy', meta: '24mm · f/8 · 1/250s · ISO 100' },
-    { src: '/photos/photo-06.svg', title: 'Işık Kırılması', category: 'Surreal', location: 'Moda', meta: '50mm · f/1.8 · 1/500s · ISO 100' },
-    { src: '/photos/photo-07.svg', title: 'Samanyolu İzleri', category: 'Astrophotography', location: 'Şile', meta: '16mm · f/2.8 · 20s · ISO 3200' },
-    { src: '/photos/photo-08.svg', title: 'Altın Saat', category: 'Landscape', location: 'Çamlıca', meta: '70mm · f/5.6 · 1/320s · ISO 100' },
+    { src: '/photos/preview-astro.jpg', title: 'Gece Gökyüzü', category: 'Astrophotography', location: 'İstanbul', meta: '24mm · f/1.8 · 15s · ISO 1600' },
+    { src: '/photos/preview-street.jpg', title: 'Yağmurlu Sokak', category: 'Street', location: 'Beyoğlu', meta: '35mm · f/2.0 · 1/80s · ISO 800' },
+    { src: '/photos/preview-surreal.jpg', title: 'Ayna Kapı', category: 'Surreal', location: 'Konsept', meta: '50mm · f/2.2 · 1/200s · ISO 200' },
+    { src: '/photos/preview-landscape.jpg', title: 'Alacakaranlık Tepeler', category: 'Landscape', location: 'İstanbul', meta: '70mm · f/5.6 · 1/160s · ISO 100' },
   ],
 };
 
@@ -294,15 +326,15 @@ export const modes = [
     title: 'Yazılım & Projeler',
     icon: 'Code2',
     accent: 'ice',
-    tagline: 'Bildiğim diller & projeler',
+    tagline: 'Bildiğim diller & GitHub projelerim',
     summary:
-      'Şimdiye kadar öğrendiğim yazılım dilleri ve yaptıkça ekleyeceğim projeler.',
+      'Şimdiye kadar öğrendiğim yazılım dilleri ve GitHub\'da paylaştığım projelerim.',
     stats: [
       { label: 'C#', value: 68 },
       { label: 'HTML', value: 47 },
       { label: 'CSS', value: 33 },
     ],
-    highlights: ['C#, HTML, CSS, SQL, JavaScript', 'Yeni projeler yakında'],
+    highlights: ['C#, HTML, CSS, SQL, JavaScript', 'GitHub repoları eklendi'],
   },
   {
     id: 'photography',
@@ -339,7 +371,7 @@ export const modes = [
 ];
 
 /* -----------------------------------------------------------------------------
- *  9) ASCII BAYKUŞ MASKOTU — Lobideki sevilebilir / beslenebilir küçük dost
+ *  9) ASCII BAYKUŞ MASKOTU — Lobideki yaşayan, sevilebilir / beslenebilir dost
  * -------------------------------------------------------------------------- */
 export const owlCompanion = {
   // Baykuşun adı
@@ -361,6 +393,12 @@ export const owlCompanion = {
     'Enerjim yenilendi!',
     'Leziz piksel kurabiye!',
   ],
+  // Acıktığında görünen mesaj
+  hungryMessage: 'Karnım gurulduyor... biraz yem?',
+  // İlgi / sevgi düştüğünde görünen mesaj
+  lonelyMessage: 'Beni unuttun mu? Biraz sev huu...',
+  // Sevgi %100 iken sevildiğinde görünen mesaj
+  lovedMessage: 'Kalbim pır pır! Çok mutluyum huu~',
   // Tokluk %100 iken beslemeye çalışılınca görünen mesaj
   fullMessage: 'Çok tokum! Biraz sevsen yeter huu~',
   // Uzun süre etkileşim olmazsa görünen uyku mesajı
@@ -383,8 +421,8 @@ export const miniCameraConfig = {
   // Web kamerası kapalıyken stüdyo vizöründe gezilebilecek sahneler
   studioScenes: [
     { id: 'istanbul', label: 'İstanbul Gece', src: '/bg-istanbul.png' },
-    { id: 'kadikoy', label: 'Gece Gökyüzü', src: '/photos/photo-01.svg' },
-    { id: 'karakoy', label: 'Şehir Hattı', src: '/photos/photo-03.svg' },
-    { id: 'halic', label: 'Samanyolu İzleri', src: '/photos/photo-07.svg' },
+    { id: 'astro', label: 'Gece Gökyüzü', src: '/photos/preview-astro.jpg' },
+    { id: 'street', label: 'Yağmurlu Sokak', src: '/photos/preview-street.jpg' },
+    { id: 'landscape', label: 'Alacakaranlık', src: '/photos/preview-landscape.jpg' },
   ],
 };

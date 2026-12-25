@@ -2,9 +2,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { icons } from '../utils/icons';
 import { profile } from '../data/portfolioData';
 
-const { Star, Check, Close } = icons;
+const { Star, Check, Close, Music } = icons;
 
-/** Alt retro konsol ipucu çubuğu + gizli başarımlar (easter eggs) çekmecesi. */
+/** Alt retro konsol ipucu çubuğu + mobil müzik tuşu + gizli başarımlar çekmecesi. */
 export default function HintBar({
   context = 'lobby',
   eggsFound = [],
@@ -12,6 +12,8 @@ export default function HintBar({
   eggsList = [],
   eggsOpen = false,
   onToggleEggs,
+  musicOn = false,
+  onToggleMusic,
 }) {
   const hints =
     context === 'lightbox'
@@ -44,9 +46,9 @@ export default function HintBar({
             </span>
           ))}
         </div>
-        <p className="font-sans text-xs text-mute md:hidden">Açmak için bir bölüme dokun</p>
+        <p className="font-sans text-xs text-mute md:hidden">Bölüme dokun</p>
 
-        <div className="relative flex shrink-0 items-center gap-3">
+        <div className="relative flex shrink-0 items-center gap-2 sm:gap-3">
           <AnimatePresence>
             {eggsOpen && (
               <motion.div
@@ -104,6 +106,20 @@ export default function HintBar({
               </motion.div>
             )}
           </AnimatePresence>
+
+          <button
+            id="hud-music-toggle-mobile"
+            type="button"
+            onClick={onToggleMusic}
+            aria-pressed={musicOn}
+            aria-label={musicOn ? 'Müziği durdur' : 'Piksel müziği aç'}
+            className={`inline-flex items-center gap-1.5 border border-border bg-deep px-2 py-1 font-mono text-[11px] transition-colors sm:hidden ${
+              musicOn ? 'border-gold/60 text-gold' : 'text-ink/90'
+            }`}
+          >
+            <Music size={12} className={musicOn ? 'text-gold' : 'text-mute'} />
+            <span>{musicOn ? 'Çalıyor' : 'Müzik'}</span>
+          </button>
 
           <button
             id="eggs-toggle"

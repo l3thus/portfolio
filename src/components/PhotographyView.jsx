@@ -136,6 +136,30 @@ export default function PhotographyView({ onOpenLightbox, onUnlockEgg }) {
         {filtered.length === 0 && (
           <p className="py-10 text-center font-sans text-sm text-mute">Bu kategoride henüz fotoğraf yok.</p>
         )}
+
+        {photography.instagramUrl && (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-2 border-border bg-deep/75 px-4 py-3.5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid size-8 shrink-0 place-items-center border border-border bg-panel text-white">
+                <Instagram size={15} />
+              </span>
+              <p className="font-sans text-xs leading-relaxed text-ink/85 sm:text-sm">
+                Tüm gerçek fotoğraflarım Instagram hesabımda —{' '}
+                <span className="font-mono text-white">{photography.instagramHandle}</span>
+              </p>
+            </div>
+            <a
+              href={photography.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-quiet shrink-0 gap-1.5 text-white hover:text-white"
+            >
+              <Instagram size={14} className="text-white" />
+              <span>{photography.instagramHandle}</span>
+              <ExternalLink size={12} className="text-white/75" />
+            </a>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -3,12 +3,20 @@ import { icons } from '../utils/icons';
 import { profile } from '../data/portfolioData';
 import { playSound } from '../utils/soundEffects';
 
-const { Volume2, VolumeX, Download, Mail, Monitor } = icons;
+const { Volume2, VolumeX, Download, Mail, Monitor, Music } = icons;
 
 const SECRET_BADGES = ['GG WP!', 'DEV MODE', '16-BIT'];
 
-/** Üst retro konsol HUD çubuğu: isim, ONLINE LED, gizli tıklama rozeti ve hızlı butonlar. */
-export default function TopHud({ soundOn, onToggleSound, crtOn, onToggleCrt, onContact }) {
+/** Üst retro konsol HUD çubuğu: isim, yaş, ONLINE LED, gizli rozet ve hızlı butonlar. */
+export default function TopHud({
+  soundOn,
+  onToggleSound,
+  musicOn,
+  onToggleMusic,
+  crtOn,
+  onToggleCrt,
+  onContact,
+}) {
   const [secretBadge, setSecretBadge] = useState('');
   const clicksRef = useRef(0);
   const badgeIdxRef = useRef(0);
@@ -75,6 +83,20 @@ export default function TopHud({ soundOn, onToggleSound, crtOn, onToggleCrt, onC
         </div>
 
         <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Hızlı işlemler">
+          <button
+            id="hud-music-toggle"
+            type="button"
+            onClick={onToggleMusic}
+            className="btn-quiet hidden sm:inline-flex"
+            aria-pressed={musicOn}
+            aria-label={musicOn ? 'Müziği durdur' : 'Piksel müziği aç'}
+          >
+            <Music size={15} className={musicOn ? 'animate-pixel-hop text-gold' : 'text-mute'} />
+            <span className="hidden md:inline">Müzik</span>
+            {musicOn && (
+              <span className="size-1.5 animate-led-pulse bg-gold" aria-hidden="true" />
+            )}
+          </button>
           <button
             id="hud-crt-toggle"
             type="button"
