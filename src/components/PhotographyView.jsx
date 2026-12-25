@@ -27,7 +27,7 @@ export default function PhotographyView({ onOpenLightbox, onUnlockEgg }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 font-display text-base font-bold text-ink">
                 <Camera size={17} className="text-rose" />
-                <span>Kadraj &amp; Düzenleme</span>
+                <span>Fotoğrafçılık</span>
               </h3>
               {photography.instagramUrl && (
                 <a

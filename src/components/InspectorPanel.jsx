@@ -2,9 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 import SkillBar from './SkillBar';
 import SmartImage from './SmartImage';
 import { icons } from '../utils/icons';
-import { photography, gameJam, projects, skills, lounge } from '../data/portfolioData';
+import { photography, games, projects, skills, lounge } from '../data/portfolioData';
 
-const { ArrowRight } = icons;
+const { ArrowRight, Star } = icons;
+const featuredGame = games[0];
 
 /* Her bölüm için gerçek içerikten sade önizleme */
 function Preview({ mode }) {
@@ -51,12 +52,20 @@ function Preview({ mode }) {
     case 'gamejam':
       return (
         <div className="relative aspect-[16/7] overflow-hidden border border-border/80 bg-deep">
-          <SmartImage src={gameJam.cover} alt={gameJam.title} className="h-full w-full" />
+          <SmartImage src={featuredGame.cover} alt={featuredGame.title} className="h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-void/90 via-void/25 to-transparent" />
           <div className="absolute inset-x-3.5 bottom-2.5 flex items-end justify-between gap-3">
-            <p className="truncate font-display text-sm font-bold text-ink">{gameJam.title}</p>
+            <div className="flex min-w-0 items-center gap-2">
+              <p className="truncate font-display text-sm font-bold text-ink">{featuredGame.title}</p>
+              {featuredGame.badge && (
+                <span className="inline-flex shrink-0 items-center gap-1 border border-gold/60 bg-deep/90 px-1.5 py-0.5 font-mono text-[11px] leading-none text-gold">
+                  <Star size={10} />
+                  <span>{featuredGame.badge}</span>
+                </span>
+              )}
+            </div>
             <span className="shrink-0 font-mono text-[11px] text-gold">
-              {gameJam.engine} · {gameJam.duration}
+              {featuredGame.engine} · {featuredGame.duration}
             </span>
           </div>
         </div>
@@ -109,15 +118,15 @@ function Details({ mode }) {
         <dl className="grid grid-cols-3 gap-4 border-t border-border/70 pt-3">
           <div>
             <dt className="label-muted">Motor</dt>
-            <dd className="mt-1 font-display text-sm text-gold">{gameJam.engine}</dd>
+            <dd className="mt-1 font-display text-sm text-gold">{featuredGame.engine}</dd>
           </div>
           <div>
             <dt className="label-muted">Süre</dt>
-            <dd className="mt-1 font-display text-sm text-ink">{gameJam.duration}</dd>
+            <dd className="mt-1 font-display text-sm text-ink">{featuredGame.duration}</dd>
           </div>
           <div>
             <dt className="label-muted">Rolüm</dt>
-            <dd className="mt-1 truncate font-display text-sm text-ink">{gameJam.role}</dd>
+            <dd className="mt-1 truncate font-display text-sm text-ink">{featuredGame.role}</dd>
           </div>
         </dl>
       );

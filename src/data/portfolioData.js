@@ -1,9 +1,9 @@
 /* =============================================================================
  *  PORTFOLYO VERİ DOSYASI — TÜM İÇERİK BURADA
  * -----------------------------------------------------------------------------
- *  Sitedeki tüm yazılar, projeler, fotoğraflar, Game Jam detayları, linkler ve
- *  yetenek seviyeleri bu TEK dosyadan okunur. Kod bileşenlerine dokunmadan
- *  sadece buradaki değerleri değiştirerek siteyi güncelleyebilirsin.
+ *  Sitedeki tüm yazılar, projeler, fotoğraflar, oyunlar, linkler ve yetenek
+ *  seviyeleri bu TEK dosyadan okunur. Kod bileşenlerine dokunmadan sadece
+ *  buradaki değerleri değiştirerek siteyi güncelleyebilirsin.
  *
  *  GÖRSEL / DOSYA YOLLARI HAKKINDA:
  *  - `public/` klasörüne koyduğun her dosya sitede kök dizinden erişilir.
@@ -27,6 +27,10 @@
 export const profile = {
   // Ad Soyad — HUD'un sol üstünde görünür
   name: 'Burak Yücel',
+  // Yaş — HUD'da adının yanında parantez içinde görünür
+  age: 19,
+  // Doğum günü — Lounge bölümündeki bilgi listesinde görünür
+  birthDate: '30.12.2007',
   // HUD'da adının altındaki kısa satır
   headline: 'Haliç Üni · Bilgisayar Programcılığı',
   // Lounge ve iletişim modalında kullanılan unvan
@@ -77,7 +81,7 @@ export const socials = [
   },
   {
     id: 'instagram-photo',
-    label: 'Instagram (Fotoğraf)',
+    label: 'Fotoğraf IG',
     handle: '@burakk.raf',
     url: 'https://www.instagram.com/burakk.raf?avpt=aGtsMnNkYnBqMWZ2',
     icon: 'Camera',
@@ -121,7 +125,7 @@ export const projects = [];
 export const photography = {
   // Bölüm başındaki kısa tanıtım metni
   intro:
-    'Astrophotography, sokak, sürreal ve manzara fotoğrafçılığı. Çekimden sonra Lightroom ile renk düzenlemesi, Photoshop ile rötuş ve kompozit çalışmaları yapıyorum.',
+    'Fotoğraf çekmek en keyif aldığım uğraşlardan biri; özellikle gece gökyüzü ve astrofoto çekmeyi çok seviyorum. Bunun yanında sokak, sürreal ve manzara kareleri de çekiyorum. Düzenleme için Lightroom, rötuş için de Photoshop kullanıyorum.',
   // Fotoğraf Instagram hesabı (bölüm başında beyaz link olarak gösterilir)
   instagramHandle: '@burakk.raf',
   instagramUrl: 'https://www.instagram.com/burakk.raf?avpt=aGtsMnNkYnBqMWZ2',
@@ -141,57 +145,67 @@ export const photography = {
 };
 
 /* -----------------------------------------------------------------------------
- *  6) İLK GAME JAM OYUNUM — "04 // İLK GAME JAM OYUNUM" bölümü
- *  Görselleri public/gamejam/ klasörüne koy.
+ *  6) OYUNLARIM — "04 // OYUNLARIM" bölümü
+ *  Yeni oyun eklemek için bir nesneyi kopyalayıp listenin sonuna yapıştır.
+ *  Görselleri public/gamejam/ (veya public/games/) klasörüne koy.
  * -------------------------------------------------------------------------- */
-export const gameJam = {
-  // Oyunun adı
-  title: 'Yankı',
-  // Tek satırlık slogan
-  tagline: 'Karanlıkta yalnızca ses dalgalarıyla yolunu bulduğun bir kaçış oyunu.',
-  // Etkinlik adı
-  jamName: 'Quest Jam',
-  // Jam teması
-  theme: 'Etki',
-  // Tarih
-  date: '2026',
-  // Süre
-  duration: '48 Saat',
-  // Ekipteki rolün
-  role: 'Developer',
-  // Ekip büyüklüğü
-  team: '2 Kişi',
-  // Tür
-  genre: 'Escape',
-  // Oyun motoru
-  engine: 'Unity',
-  // Kullanılan diğer araçlar
-  tools: ['Unity', 'C#'],
-  // Kapak görseli
-  cover: '/gamejam/cover.svg',
-  // Ekran görüntüleri (istediğin kadar ekleyebilirsin)
-  screenshots: [
-    { src: '/gamejam/screenshot-01.svg', caption: 'Ana menü' },
-    { src: '/gamejam/screenshot-02.svg', caption: 'Sonar mekaniği' },
-    { src: '/gamejam/screenshot-03.svg', caption: 'Kaçış bölümü' },
-  ],
-  // Geliştirme hikayesi — her eleman ayrı bir paragraf olur
-  story: [
-    'Tasarımcımız olmadan katıldığımız Quest Jam\'de, "Etki" temasını yalnızca anlatmak yerine fiziksel olarak hissettirecek bir mekanik kurmak istedik.',
-    'Yarasaların ekolokasyonundan ilham alarak, oyuncunun çıkardığı ses dalgalarıyla karanlıkta önünü görmesini sağlayan bir sonar mekaniği geliştirdik. Gönderilen her ses dalgası çevredeki duvar ve engelleri kısa süreliğine görünür kılarak çıkışa giden yolu aydınlatıyor.',
-    'İki kişilik geliştirici ekibi olarak 48 saat içinde Unity ile sıfırdan prototipleyip oynanabilir bir kaçış deneyimine dönüştürdük.',
-  ],
-  // Öne çıkan özellikler / mekanikler
-  features: [
-    'Yarasalardan ilham alan ses dalgalı sonar görüş mekaniği',
-    '"Etki" temasını fiziksel olarak hissettiren karanlık kaçış atmosferi',
-    'Tasarımcısız 2 kişilik ekiple 48 saatte Unity ile geliştirildi',
-  ],
-  // Oyna / İndir / Kaynak kod linkleri ('' bırakırsan buton pasif görünür)
-  playUrl: 'https://l3thus.itch.io/yanki',
-  downloadUrl: '',
-  sourceUrl: '',
-};
+export const games = [
+  {
+    id: 'yanki',
+    // Oyun başlığının yanında yıldızla görünen rozet (istemezsen '' bırak)
+    badge: 'İlk Oyun',
+    // Oyunun adı
+    title: 'Yankı',
+    // Tek satırlık slogan
+    tagline: 'Karanlıkta sadece ses dalgalarıyla yolunu bulduğun bir kaçış oyunu.',
+    // Etkinlik adı
+    jamName: 'Quest Jam',
+    // Jam teması
+    theme: 'Etki',
+    // Tarih
+    date: '2026',
+    // Süre
+    duration: '48 Saat',
+    // Ekipteki rolün
+    role: 'Developer',
+    // Ekip büyüklüğü
+    team: '2 Kişi',
+    // Tür
+    genre: 'Escape',
+    // Oyun motoru
+    engine: 'Unity',
+    // Kullanılan diğer araçlar
+    tools: ['Unity', 'C#'],
+    // Kapak görseli
+    cover: '/gamejam/cover.svg',
+    // Ekran görüntüleri (istediğin kadar ekleyebilirsin)
+    screenshots: [
+      { src: '/gamejam/screenshot-01.svg', caption: 'Ana menü' },
+      { src: '/gamejam/screenshot-02.svg', caption: 'Sonar mekaniği' },
+      { src: '/gamejam/screenshot-03.svg', caption: 'Kaçış bölümü' },
+    ],
+    // Geliştirme hikayesi — her eleman ayrı bir paragraf olur
+    story: [
+      'Tasarımcımız olmadan katıldığımız Quest Jam\'de, "Etki" temasını yalnızca anlatmak yerine fiziksel olarak hissettirecek bir mekanik kurmak istedik.',
+      'Yarasaların ekolokasyonundan ilham alarak, oyuncunun çıkardığı ses dalgalarıyla karanlıkta önünü görmesini sağlayan bir sonar mekaniği geliştirdik. Gönderilen her ses dalgası çevredeki duvar ve engelleri kısa süreliğine görünür kılarak çıkışa giden yolu aydınlatıyor.',
+      'İki kişilik geliştirici ekibi olarak 48 saat içinde Unity ile sıfırdan prototipleyip oynanabilir bir kaçış deneyimine dönüştürdük.',
+    ],
+    // Öne çıkan özellikler / mekanikler
+    features: [
+      'Yarasalardan ilham alan ses dalgalı sonar görüş mekaniği',
+      '"Etki" temasını fiziksel olarak hissettiren karanlık kaçış atmosferi',
+      'Tasarımcısız 2 kişilik ekiple 48 saatte Unity ile geliştirildi',
+    ],
+    // Oyna / İndir / GitHub linkleri ('' bırakırsan buton pasif görünür)
+    playUrl: 'https://l3thus.itch.io/yanki',
+    downloadUrl:
+      'https://l3thus.itch.io/yanki/download/eyJpZCI6NTY4MDc3OSwiZXhwaXJlcyI6MTc5ODE1NzQ3MH0%3D.oq5UaR6UCe%2F1K9jW9w6LPe%2F7K2I%3D',
+    sourceUrl: 'https://github.com/yigitefebay88/Gamejamproject',
+  },
+];
+
+// Eski tekli export uyumluluğu
+export const gameJam = games[0];
 
 /* -----------------------------------------------------------------------------
  *  7) LOUNGE — "01 // LOUNGE (PROFİL & HOBİLER)" bölümü
@@ -199,7 +213,7 @@ export const gameJam = {
 export const lounge = {
   // Hakkımda paragrafı
   about:
-    'Haydarpaşa MTAL Bilişim çıkışlıyım ve şu an Haliç Üniversitesi\'nde Bilgisayar Programcılığı okuyorum. Kod yazarken de fotoğraf çekerken de temiz bir kompozisyon ve iyi bir deneyim peşindeyim. C# ve Unity ile oyun/yazılım geliştirme, Lightroom ve Photoshop ile görsel üretim üzerine kendimi geliştiriyorum.',
+    'Haydarpaşa MTAL Bilişim çıkışlıyım, şu an Haliç Üniversitesi\'nde Bilgisayar Programcılığı okuyorum. Yazılım tarafında C# ve Unity ile uğraşıyorum, boş zamanlarımda da fotoğraf çekip Lightroom ve Photoshop\'ta düzenliyorum.',
   // Eğitim bilgisi (en yeniden eskiye)
   education: [
     {
@@ -221,18 +235,18 @@ export const lounge = {
       id: 'cardistry',
       icon: 'Spade',
       title: 'Cardistry',
-      subtitle: 'Kart manipülasyon sanatı',
+      subtitle: 'Temel seviye',
       description:
-        'İskambil kartlarıyla akıcı kesmeler, spin ve fan hareketleri. Sabır, el-göz koordinasyonu ve tekrar disiplini gerektiren bir hobi.',
-      tags: ['Cuts', 'Spins', 'Fans', 'Flourish'],
+        'Boş zamanlarımda iskambil destesiyle uğraşmayı seviyorum. Şimdilik temel kesme ve fan hareketlerini pratik ediyorum, kafa dağıtmak için keyifli bir hobi.',
+      tags: ['Temel Hareketler', 'Pratik'],
     },
     {
       id: 'cs-esports',
       icon: 'Crosshair',
       title: 'CS Espor',
-      subtitle: 'Counter-Strike rekabetçi sahnesi',
+      subtitle: 'Counter-Strike',
       description:
-        'Major turnuvaları, takım stratejileri ve maç analizlerini yakından takip ediyorum. Özellikle temsilcilerimizin maçlarını kaçırmam.',
+        'Turnuvaları ve maçları yakından takip ediyorum. Özellikle temsilcilerimizin maçlarını pek kaçırmam.',
       tags: ['forzaEF', 'forzAurora', 'futWIN'],
     },
   ],
@@ -245,6 +259,7 @@ export const lounge = {
   ],
   // Karakter kartındaki kısa bilgi satırları
   quickFacts: [
+    { label: 'Doğum Günü', value: '30.12.2007' },
     { label: 'Sınıf', value: 'Developer / Photographer' },
     { label: 'Ana Araçlar', value: 'C# · Unity · Lightroom' },
     { label: 'Diller', value: 'Türkçe (Ana dil), İngilizce (B2)' },
@@ -263,9 +278,9 @@ export const modes = [
     title: 'Lounge',
     icon: 'Sofa',
     accent: 'mint',
-    tagline: 'Profil & hobiler',
+    tagline: 'Kısaca ben, okul ve hobiler',
     summary:
-      'Hakkımda kısa özet, eğitim geçmişim ve ekran dışındaki ilgi alanlarım: Cardistry ve CS Espor.',
+      'Kendimden, okulumdan ve boş zamanlarımda ilgilendiğim hobilerden bahsettiğim kısım.',
     stats: [
       { label: 'Merak', value: 90 },
       { label: 'Disiplin', value: 78 },
@@ -279,9 +294,9 @@ export const modes = [
     title: 'Yazılım & Projeler',
     icon: 'Code2',
     accent: 'ice',
-    tagline: 'Diller & seviye durumu',
+    tagline: 'Bildiğim diller & projeler',
     summary:
-      'Kullandığım yazılım dilleri, mevcut seviye dağılımım ve yakında eklenecek projelerim.',
+      'Şimdiye kadar öğrendiğim yazılım dilleri ve yaptıkça ekleyeceğim projeler.',
     stats: [
       { label: 'C#', value: 68 },
       { label: 'HTML', value: 47 },
@@ -295,32 +310,31 @@ export const modes = [
     title: 'Fotoğrafçılık',
     icon: 'Camera',
     accent: 'rose',
-    tagline: 'Kadrajdaki hikayeler',
+    tagline: 'Çektiğim fotoğraflar & mini kamera',
     summary:
-      'Astrophotography, street, surreal ve landscape çekimlerim, mini retro kamera ve düzenleme seviyelerim.',
+      'Özellikle astrofoto çekmeyi seviyorum; yanında sokak, sürreal ve manzara karelerim de var. İçeride mini kamerayı da deneyebilirsin.',
     stats: [
       { label: 'Adobe Lightroom', value: 73 },
       { label: 'Adobe Photoshop', value: 48 },
       { label: 'Kompozisyon', value: 75 },
     ],
-    highlights: ['Astrophotography · Street · Surreal · Landscape', '@burakk.raf'],
+    highlights: ['Gece gökyüzü · Sokak · Sürreal · Manzara', '@burakk.raf'],
   },
   {
     id: 'gamejam',
     code: '04',
-    title: 'İlk Game Jam Oyunum',
+    title: 'Oyunlarım',
     icon: 'Gamepad2',
     accent: 'gold',
-    tagline: 'Yankı — Quest Jam 2026',
-    badge: 'ÖNE ÇIKAN',
+    tagline: 'Geliştirdiğim oyunlar',
     summary:
-      'Quest Jam 2026\'da "Etki" temasıyla 48 saatte 2 kişi geliştirdiğimiz, ses dalgalı sonar mekaniğine sahip kaçış oyunu.',
+      'Game jam\'lerde ve kendi başıma yaptığım oyunlar. İlk oyunum Yankı\'yı buradan inceleyip oynayabilirsin.',
     stats: [
       { label: 'Takım Çalışması', value: 85 },
       { label: 'Hızlı Prototipleme', value: 75 },
       { label: 'Unity / C#', value: 68 },
     ],
-    highlights: ['Quest Jam 2026 · 48 Saat · Unity', 'itch.io üzerinde oynanabilir'],
+    highlights: ['Yankı · Quest Jam 2026 · Unity', 'itch.io üzerinde oynanabilir'],
   },
 ];
 

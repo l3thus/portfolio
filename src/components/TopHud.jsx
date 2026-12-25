@@ -48,6 +48,11 @@ export default function TopHud({ soundOn, onToggleSound, crtOn, onToggleCrt, onC
                 {profile.name}
               </button>
             </h1>
+            {profile.age && (
+              <span className="shrink-0 font-mono text-xs text-mute sm:text-sm">
+                ({profile.age})
+              </span>
+            )}
             <span
               className="inline-flex shrink-0 items-center gap-1.5 border border-border bg-deep/90 px-1.5 py-0.5 font-mono text-[11px] leading-none text-mint"
               title={profile.availability}

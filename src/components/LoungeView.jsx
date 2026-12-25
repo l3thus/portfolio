@@ -2,7 +2,7 @@ import DynamicIcon from './DynamicIcon';
 import { icons } from '../utils/icons';
 import { lounge, profile, socials } from '../data/portfolioData';
 
-const { GraduationCap, MapPin, Star } = icons;
+const { GraduationCap, MapPin, Star, ExternalLink } = icons;
 
 function initials(name) {
   return name
@@ -62,21 +62,30 @@ export default function LoungeView({ eggsFound = 0, eggsTotal = 3 }) {
         </dl>
 
         {links.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {links.map((s) => (
-              <a
-                key={s.id}
-                href={s.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${s.label} (${s.handle})`}
-                title={s.label}
-                className="btn-quiet gap-1.5 px-2.5 py-1.5 text-white hover:text-white"
-              >
-                <DynamicIcon name={s.icon} size={14} className="text-white" />
-                <span className="font-mono text-[11px] text-white">{s.handle}</span>
-              </a>
-            ))}
+          <div className="space-y-2.5">
+            <h4 className="label-muted">Bağlantılar</h4>
+            <div className="flex flex-col gap-1.5">
+              {links.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${s.label} (${s.handle})`}
+                  title={s.label}
+                  className="btn-quiet w-full justify-between px-2.5 py-2 text-white hover:text-white"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <DynamicIcon name={s.icon} size={14} className="text-white" />
+                    <span className="font-sans text-xs font-semibold text-white">{s.label}</span>
+                  </span>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate font-mono text-[11px] text-white/80">{s.handle}</span>
+                    <ExternalLink size={11} className="shrink-0 text-white/60" />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         )}
       </aside>

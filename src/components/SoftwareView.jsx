@@ -34,7 +34,7 @@ export default function SoftwareView() {
       <section aria-labelledby="sw-skills">
         <h3 id="sw-skills" className="flex items-center gap-2 font-display text-base font-bold text-ink">
           <Terminal size={16} className="text-ice" />
-          <span>Teknolojiler</span>
+          <span>Yazılım Dilleri</span>
         </h3>
         <div className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.software.map((s) => (
