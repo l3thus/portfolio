@@ -266,9 +266,47 @@ function pauseInternal() {
   }
 }
 
+let unlockBound = false;
+
+function removeUnlockListeners() {
+  if (!unlockBound || typeof window === 'undefined') return;
+  window.removeEventListener('pointerdown', handleGestureUnlock, true);
+  window.removeEventListener('keydown', handleGestureUnlock, true);
+  window.removeEventListener('touchstart', handleGestureUnlock, true);
+  unlockBound = false;
+}
+
+function handleGestureUnlock(e) {
+  if (e?.target?.closest?.('#hud-music-toggle')) return;
+  removeUnlockListeners();
+  if (!wantPlaying) return;
+  resumeInternal();
+}
+
+function bindUnlockListeners() {
+  if (unlockBound || typeof window === 'undefined') return;
+  window.addEventListener('pointerdown', handleGestureUnlock, { capture: true, passive: true });
+  window.addEventListener('keydown', handleGestureUnlock, { capture: true, passive: true });
+  window.addEventListener('touchstart', handleGestureUnlock, { capture: true, passive: true });
+  unlockBound = true;
+}
+
 function resumeInternal() {
   const ac = ensureContext();
   if (!ac || !master || playing) return;
+
+  if (ac.state === 'suspended') {
+    ac.resume().then(() => {
+      if (wantPlaying && ac.state === 'running') {
+        removeUnlockListeners();
+        resumeInternal();
+      }
+    }).catch(() => {});
+    bindUnlockListeners();
+    return;
+  }
+
+  removeUnlockListeners();
   playing = true;
   const t = ac.currentTime;
   master.gain.cancelScheduledValues(t);
@@ -280,7 +318,7 @@ function resumeInternal() {
   }
 }
 
-function startMusic() {
+export function startMusic() {
   wantPlaying = true;
   bindVisibility();
   resumeInternal();
@@ -290,6 +328,7 @@ function startMusic() {
 export function stopMusic() {
   wantPlaying = false;
   playing = false;
+  removeUnlockListeners();
   if (timerId) {
     clearInterval(timerId);
     timerId = null;

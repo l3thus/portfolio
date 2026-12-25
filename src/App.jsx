@@ -17,7 +17,7 @@ import TopHud from './components/TopHud';
 import { modes, profile } from './data/portfolioData';
 import { useEasterEggs } from './hooks/useEasterEggs';
 import { useModalHistory } from './hooks/useModalHistory';
-import { stopMusic, toggleMusic as toggleChiptuneMusic } from './utils/chiptuneMusic';
+import { startMusic, stopMusic, toggleMusic as toggleChiptuneMusic } from './utils/chiptuneMusic';
 import { isSoundEnabled, playSound, setSoundEnabled } from './utils/soundEffects';
 
 const CRT_KEY = 'portfolio:crt';
@@ -43,7 +43,7 @@ export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [lightbox, setLightbox] = useState(null); // { images, index, dir }
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
-  const [musicOn, setMusicOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(true);
   const [crtOn, setCrtOn] = useState(loadCrt);
   const [eggsOpen, setEggsOpen] = useState(false);
 
@@ -55,7 +55,12 @@ export default function App() {
 
   const { found, total, eggsList, toast, konamiActive, unlockEgg } = useEasterEggs();
 
-  useEffect(() => () => { stopMusic(); }, []);
+  useEffect(() => {
+    startMusic();
+    return () => {
+      stopMusic();
+    };
+  }, []);
 
   // Tarayıcı Geri tuşuna basıldığında en üstteki açık katmanı kapatır
   const handleBrowserBack = useCallback(() => {
