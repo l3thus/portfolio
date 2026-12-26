@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Voxel · Burak Yücel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#090714">
+<link rel="stylesheet" href="/ai/style.css"><link rel="icon" href="/ai/logo.svg">
+<script defer src="/ai/gece.js"></script><script defer src="/ai/peerjs.min.js"></script><script defer src="/ai/baglanti.js"></script><script defer src="/ai/app.js"></script></head>
+<body class="mobile"><canvas id="night" aria-hidden="true"></canvas>
+<div id="login" hidden><form id="pinForm" class="sheet">
+<h1>VOXEL</h1><div class="status"><i class="dot"></i><span id="linkState">Eşleştirme bekleniyor</span></div>
+<pre aria-hidden="true" class="owlArt">  ,___,  
+ ( O,O ) 
+ /)   (\ 
+  "   "  </pre>
+<h2>Bilgisayarına bağlan</h2>
+<p id="loginInfo">Bilgisayarda Voxel’i aç. Üst menüden Telefon’u seçip QR kodunu kameranla tara veya aşağıya bağlantı kodunu yapıştır.</p>
+<input id="pin" type="password" autocomplete="off" spellcheck="false" maxlength="110" placeholder="Bağlantı kodu" aria-label="Bağlantı kodu">
+<button class="primary" id="pair">Bağlan</button><small>Yalnız kendi bilgisayarınla eşleştir.</small></form></div>
+<div id="layout" hidden>
+<header class="dock" id="north">
+<button id="northTab" class="handle" aria-label="Üst menüyü göster" title="Üst menü">⌄</button>
+<nav><button id="home" title="Kısayollar"><img src="/ai/logo.svg" alt="" width="25">VOXEL</button>
+<button id="choose"><span data-i="folder"></span><span id="root">Atölye</span>⌄</button>
+<button id="list"><span data-i="files"></span>Dosyalar</button>
+<button id="fresh"><span data-i="plus"></span>Yeni sohbet</button>
+<button id="undo"><span data-i="undo"></span>Geri al</button>
+<button id="backups"><span data-i="cloud"></span><span id="backupLabel">Yedekler</span></button>
+<button class="pc" id="connect"><span data-i="phone"></span><span id="phoneLabel">Telefon</span></button></nav></header>
+<main>
+<div id="welcome">
+<div id="skyTitle"><h1>VOXEL</h1><div class="status"><i class="dot"></i><span id="status">Başlatılıyor</span></div></div>
+<div id="hub">
+<div id="leftWing" class="wing"></div>
+<button id="owl" aria-label="Voxel kısayollarını aç" aria-expanded="false">
+<span class="orbits"></span><span class="innerRing"></span><span class="spark">✦</span>
+<span id="face" aria-hidden="true">  ,___,  
+ ( <b id="eyes">O,O</b> ) 
+ /)   (\ 
+  "   "  </span></button>
+<div id="rightWing" class="wing"></div>
+</div>
+<div id="clue">Kısayollar için baykuşun üzerine gel</div>
+</div>
+<section id="thread" hidden>
+<div class="threadTitle"><button id="back"><img src="/ai/logo.svg" alt="" width="31">VOXEL</button><span id="crumb"></span><span id="threadState"></span></div>
+<div id="scroll">
+<div id="conversation" aria-live="polite"></div>
+<div id="working" hidden><i></i><span id="phase"></span></div>
+<div id="approval" hidden>
+<div class="eyebrow" id="action"></div><h3 id="filename"></h3><p id="check"></p>
+<canvas id="preview" hidden></canvas><pre id="diff"></pre>
+<div class="row"><button id="no">Vazgeç</button><button class="primary" id="yes">Kaydet</button></div></div>
+</div></section>
+<div class="composer">
+<div id="clips"><button id="fileChip" hidden></button><button id="photoChip" hidden>Görsel ×</button></div>
+<div class="row"><button id="attach" title="Dosya ekle" aria-label="Dosya ekle" data-i="plus"></button>
+<textarea id="text" rows="1" placeholder="Voxel’e bir görev yaz…" aria-label="Mesaj" maxlength="6500"></textarea>
+<button id="mode" title="Sohbet veya proje modu"><span data-i="code" id="modeIcon"></span><span id="modeCaption">Proje</span></button>
+<button class="primary" id="send" aria-label="Gönder" data-i="send"></button></div></div>
+<div class="fine" id="note"></div>
+</main>
+<footer class="dock" id="south">
+<button id="southTab" class="handle" aria-label="Alt menüyü göster" title="Alt menü">⌃</button>
+<nav><button class="pc" id="terminal"><span data-i="terminal"></span>Terminal</button>
+<button class="pc" id="desktop"><span data-i="monitor"></span>Masaüstü</button>
+<button class="pc" id="mini"><span data-i="mini"></span>Mini</button>
+<button id="custom"><span data-i="grid"></span>Kısayollar</button>
+<button class="pc" id="learn"><span data-i="book"></span>Eğitim</button>
+<button id="settings"><span data-i="settings"></span>Ayarlar</button>
+<button id="help" aria-label="Kılavuz" title="Kılavuz" data-i="help"></button>
+<button class="pc" id="exit" aria-label="Voxel’den çık" title="Voxel’den çık" data-i="power"></button></nav></footer>
+<div id="extras" hidden><button id="chat"></button><button id="agent"></button><button id="fix"></button><button id="make"></button><button id="plan"></button></div>
+</div>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button class="close" aria-label="Kapat">×</button></div><div id="body"></div></dialog>
+<input id="upload" type="file" hidden><input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div id="toast" role="alert" hidden></div>
+</body></html>
