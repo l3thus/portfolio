@@ -34,11 +34,11 @@ function node(tag,text="",cls=""){
 const dialog=$("modal"),body=$("body"),field=$("text");
 const hash=new URLSearchParams(location.hash.slice(1));
 history.replaceState(null,"",location.pathname);
-let key=sessionStorage.getItem("voxelSession"),state,agent=true,attached="",last="",timer,polling=false,offline=false,transmitting=false;
+let key=sessionStorage.getItem("voxelSession"),state,agent=false,attached="",last="",timer,polling=false,offline=false,transmitting=false;
 let photo="",showHub=false,expanded=false;
 const phone=true;
-let pairing=phone?(hash.get("v")||sessionStorage.getItem("voxelPair")||""):"",hosting="";
-function stopHosting(){hosting="";VoxelLink.close()}
+let pairing=phone?(sessionStorage.getItem("voxelPair")||""):"";
+function stopHosting(){VoxelLink.close()}
 
 function toast(text){
   clearTimeout(timer);
@@ -67,6 +67,7 @@ function confirmBox(title,text,action,fn){
   modal(title,node("p",text),btn(action,async()=>{await fn();dialog.close();await refresh()},"primary"),btn("Vazgeç",()=>dialog.close()));
 }
 function locked(){
+  try{localStorage.removeItem("voxelDevice");localStorage.removeItem("voxelFolderKey")}catch{}
   sessionStorage.removeItem("voxelSession");sessionStorage.removeItem("voxelPair");key="";
   stopHosting();pairing="";clearDraft();state=null;last="";
   $("conversation").replaceChildren();$("linkState").textContent=phone?"Eşleştirme bekleniyor":"Oturum kapalı";
@@ -80,20 +81,29 @@ async function api(path,data={}){
   let res;
   if(state?.project&&["read","files","send","select","upload","undo","new","backup"].includes(path))data={...data,project:state.project};
   if(phone){
+    const sentKey=key;
     const answer=await VoxelLink.request(pairing,path,data,key||"");
-    if(answer.status===401)locked();
+    if(answer.status===401&&sentKey===key)locked();
     if(answer.status!==200)throw Error(answer.error||"Bilgisayar bağlantısı kurulamadı.");
     return answer.result
   }
   throw Error("Bağlantı kurulamadı.");
 }
 async function pair(pin){
-  pairing=pin.split("#v=").pop().trim();
+  const code=pin.split("#v=").pop().trim();
   $("login").hidden=false;$("pair").disabled=true;$("linkState").textContent="Bilgisayar aranıyor…";
   try{
-    const out=await api("pair",{pin:pairing});key=out.key;sessionStorage.setItem("voxelSession",key);
-    sessionStorage.setItem("voxelPair",pairing);$("pin").value="";await refresh()
-  }catch(err){locked();throw err}
+    const device=window.VoxelAndroid?"Voxel Android":/Android|iPhone|iPad|Windows|Macintosh|Linux/.exec(navigator.userAgent)?.[0]||"Tarayıcı";
+    const reply=await VoxelLink.request(code,"pair",{pin:code,remember:true,device},"");
+    if(reply.status!==200)throw Error(reply.error||"Kod geçersiz.");
+    key=reply.result.key;pairing=reply.result.secret||code;$("forget").hidden=false;
+    if(reply.result.secret){
+      try{localStorage.setItem("voxelDevice",JSON.stringify({key,pairing}))}
+      catch{toast("Tarayıcı bu cihazı kaydedemedi.")}
+    }
+    sessionStorage.setItem("voxelSession",key);sessionStorage.setItem("voxelPair",pairing);
+    $("pin").value="";$("linkState").textContent="Eşleşti · Bağlanıyor…";$("pair").disabled=false;await refresh()
+  }catch(err){$("linkState").textContent="Bağlanamadı";throw err}
   finally{$("pair").disabled=false}
 }
 $("pinForm").onsubmit=handle(async e=>{e.preventDefault();await pair($("pin").value.trim())});
@@ -111,17 +121,21 @@ document.addEventListener("pointerdown",e=>{
 });
 function select(name){
   attached=name;$("fileChip").hidden=!name;$("fileChip").textContent=name+"   ×";
-  if(name)mode(true);dialog.close();field.focus();
+  dialog.close();field.focus();
 }
-function mode(value){
-  agent=value;
-  if(!agent){attached="";$("fileChip").hidden=true}
+function mode(value,notify=true){
+  agent=!!value;
+  const name=agent?"Coder":"Assistant";
   $("agent").classList.toggle("chosen",agent);$("chat").classList.toggle("chosen",!agent);
-  $("modeCaption").textContent=agent?"Proje":"Sohbet";
+  $("modeCaption").textContent=name;
+  $("mode").title=name;$("crumb").hidden=!agent;
+  $("mode").classList.toggle("coding",agent);
   icon($("modeIcon"),agent?"code":"bubble");
-  field.placeholder=agent?"Voxel’e bir görev yaz…":"Aklındakini sor…";
-  $("note").textContent=agent?(phone?"Paylaşılan proje  ·  Onaylı değişiklikler":state?.windows?.length?"Masaüstü açık  ·  "+state.windows.length+" pencere":"Proje modu  ·  Değişiklikler onaylı"):"Sohbet modu  ·  Proje dosyaları kapalı";
-  $("clue").textContent=matchMedia("(hover:hover)").matches?"Kısayollar için baykuşun üzerine gel":"Kısayollar için baykuşa dokun";
+  field.placeholder=agent?"Kodlama görevi yaz…":"Mesaj yaz…";
+  if(notify&&state?.mode&&state.mode!==name.toLowerCase()){
+    state.mode=name.toLowerCase();
+    api("mode",{mode:state.mode}).catch(err=>toast(err.message));
+  }
 }
 on("chat",()=>mode(false));on("agent",()=>mode(true));on("fileChip",()=>select(""));
 function saveBlob(filename,text){
@@ -169,7 +183,7 @@ function approve(p){
   if(!p)return;
   const run=p.kind!=="write";
   $("approval").classList.toggle("risk",run);
-  $("action").textContent=({run:"PYTHON ÇALIŞTIRMA İZNİ",view:"PENCERE GÖRÜNTÜSÜ",desktop:"MASAÜSTÜ İŞLEMİ",terminal:"TERMİNAL İZNİ"})[p.kind]||"DEĞİŞİKLİK ÖNERİSİ";
+  $("action").textContent=({receive:"DOSYA AL",rename:"YENİDEN ADLANDIR",run:"PYTHON ÇALIŞTIRMA İZNİ",view:"PENCERE GÖRÜNTÜSÜ",desktop:"MASAÜSTÜ İŞLEMİ",terminal:"TERMİNAL İZNİ"})[p.kind]||"DEĞİŞİKLİK ÖNERİSİ";
   const canvas=$("preview");canvas.hidden=!p.image;
   if(p.image){
     const img=new Image();
@@ -185,12 +199,13 @@ function approve(p){
   const block=$("diff");block.replaceChildren();
   if(run)block.textContent=p.diff;
   else p.diff.split("\n").forEach(l=>block.append(node("div",l||" ",l.startsWith("+")?"add":l.startsWith("-")?"del":"")));
-  $("yes").textContent=({view:"Pencereyi göster",desktop:"İşlemi uygula",write:"Onayla ve kaydet"})[p.kind]||"Güveniyorum, çalıştır";
+  $("yes").textContent=({receive:"Kopyala",rename:"Adı değiştir",view:"Pencereyi göster",desktop:"İşlemi uygula",write:"Onayla ve kaydet"})[p.kind]||"Güveniyorum, çalıştır";
   for(const id of ["yes","no"])on(id,async()=>{await api("decide",{id:p.id,allow:id==="yes"});$("approval").hidden=true;await refresh()});
 }
 function render(s){
+  const old=state;
   const changed=state?.root!==s.root||state?.project!==s.project;
-  const focusChanged=state?.windows?.length!==s.windows.length;
+  const focusChanged=state?.windows?.length!==s.windows?.length;
   state=s;
   $("login").hidden=true;$("layout").hidden=false;
   document.body.classList.toggle("mobile",phone);document.body.classList.toggle("ready",s.ready);
@@ -198,9 +213,6 @@ function render(s){
   $("threadState").textContent=s.speed?s.speed.toLocaleString("tr-TR")+" token/sn":s.status;
   $("backupLabel").textContent=s.sync?.error?"Yedek bekliyor":s.sync?.pending?"Yedekleniyor":s.sync?.time?"Yedek · "+s.sync.time:"Yedekler";
   $("mode").disabled=s.active;
-  $("phoneLabel").textContent=s.paired?"Telefon bağlı":s.phoneOn?"Eşleşme bekleniyor":"Telefonu bağla";
-  if(!phone&&hosting&&s.channel!==hosting)stopHosting();
-  if(s.paired&&$("qrBlock"))$("qrBlock").replaceChildren(node("p","Eşleştirme tamamlandı. Bu kutuyu kapatabilirsin. Voxel sekmesi açık kalsın."));
   $("root").textContent=$("crumb").textContent=s.root.split(/[\\\/]/).pop();$("root").title=s.root;
   $("send").disabled=(!s.ready&&!s.active)||transmitting;
   $("send").setAttribute("aria-label",s.active?"Durdur":"Gönder");
@@ -209,35 +221,50 @@ function render(s){
   $("undo").disabled=s.active||!s.canUndo;
   $("working").hidden=!s.active||!!s.pending;$("phase").textContent=s.phase;
   if(changed){
-    clearDraft();mode(agent);
+    clearDraft();
   }
-  if(focusChanged)mode(agent);
+  if(changed||focusChanged||old?.mode!==s.mode)mode(s.mode?s.mode==="coder":agent,false);
   if(s.pending||s.active)showHub=false;
   if(!s.messages.length)showHub=false;
   view();
   const mark=JSON.stringify([s.messages,s.pending?.id,s.active]);
   if(mark!==last){
 
-    $("conversation").replaceChildren(...s.messages.map(renderMsg));approve(s.pending);
+    const area=$("scroll"),list=$("conversation"),top=area.scrollTop;
+    const follow=changed||area.scrollHeight-area.clientHeight-top<55;
+    const fresh=s.messages.length>0&&(changed||old?.messages.at(-1)?.text!==s.messages.at(-1).text||old?.messages.length!==s.messages.length);
+    list.replaceChildren(...s.messages.map(renderMsg));approve(s.pending);
     last=mark;
-    const area=$("scroll");area.scrollTop=area.scrollHeight;
-    if(s.pending)$("approval").scrollIntoView({block:"start"});
+    if(s.pending&&follow)$("approval").scrollIntoView({block:"start"});
+    else if(fresh&&(follow||s.messages.at(-1).kind==="user")){
+      const target=list.lastElementChild;
+      const y=target.getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop;
+      area.scrollTop=Math.min(area.scrollHeight-area.clientHeight,Math.max(0,y-14));
+    }else area.scrollTop=top;
   }
 }
 async function refresh(){
-  if(!key||polling||offline)return;
-  polling=true;
-  try{render(await api("state"))}
+  if(!key||polling||offline||phone&&$("pair").disabled)return;
+  polling=true;const current=key;
+  let next;
+  try{next=await api("state")}
   catch(err){$("status").textContent=$("threadState").textContent="Bağlantı kesildi";document.body.classList.remove("ready");
-    if(phone&&!state){$("login").hidden=false;$("linkState").textContent="Bağlantı kurulamadı";toast(err.message)}}
+    if(phone&&key){
+      if(!state)$("login").hidden=false;
+      $("linkState").textContent=$("status").textContent=$("threadState").textContent="Yeniden bağlanılıyor…";
+      $("linkState").title=err.message;
+    }}
   finally{polling=false}
+  if(current===key&&next){
+    try{render(next)}catch(err){console.error(err);toast("Arayüz güncellenemedi. Sayfayı yenile.")}
+  }
 }
 async function send(){
   if(state?.active){await api("stop");return}
   if(!field.value.trim()||transmitting)return;
   transmitting=true;$("send").disabled=true;
   try{
-    resume();await api("send",{text:field.value.trim(),file:attached,agent,image:photo});photo="";$("photoChip").hidden=true;
+    resume();await api("send",{text:field.value.trim(),file:attached,agent:true,mode:agent?"coder":"assistant",image:photo});photo="";$("photoChip").hidden=true;
     field.value="";field.style.height="";attached="";$("fileChip").hidden=true;
   }finally{transmitting=false;await refresh()}
 }
@@ -252,7 +279,7 @@ function draft(msg,work){
 on("fix",()=>phone?$("upload").click():draft(state.demo?"hesap.py içindeki toplama hatasını düzelt ve test_hesap.py dosyasını çalıştır.":"Bu projeyi incele. Ne işe yaradığını ve nereden başlamam gerektiğini sade şekilde açıkla. Dosya değiştirme.",true));
 on("make",()=>draft("notlar.txt adında bir dosya oluştur. Python öğrenmek için üç günlük kısa bir plan yaz.",true));
 on("plan",()=>draft("Yarın için bir çalışma planı hazırlayalım. Önce kaç saatim olduğunu ve hedefimi sor.",false));
-on("fresh",async()=>{menuOff();if(!state.messages.length){clearDraft();select("");mode(true);return}confirmBox("Yeni sohbet","Bu oturumdaki mesajlar temizlenir. Kaydettiğin dosyalar kalır.","Yeni sohbet",async()=>{await api("new");clearDraft();select("")})});
+on("fresh",async()=>{menuOff();if(!state.messages.length){clearDraft();select("");mode(false);return}confirmBox("Yeni sohbet","Bu oturumdaki mesajlar temizlenir. Kaydettiğin dosyalar kalır.","Yeni sohbet",async()=>{await api("new");clearDraft();select("");mode(false)})});
 on("undo",()=>confirmBox("Geri al","Bu projede son kaydı geri alayım mı? Yeni oluşturduğum bir dosyaysa onu yedek klasörüne taşırım.","Geri al",()=>api("undo")));
 const openPlace=target=>api("open",{target});
 on("choose",projectList);
@@ -303,7 +330,6 @@ function expand(value){
 function hub(){
   if(state.active)return toast("Önce açık görevi bitir veya durdur.");
   menuOff();showHub=true;view();expand(true);
-  $("clue").textContent=state.messages.length?"Sohbete dönmek için baykuşa dokun":$("clue").textContent;
 }
 function resume(){
   showHub=false;menuOff();view();
@@ -339,7 +365,7 @@ document.addEventListener("keydown",e=>{
 });
 const commands={
   choose:["Projeler","folder"],list:["Dosyalar","files"],fresh:["Yeni sohbet","plus"],
-  chat:["Sohbet","bubble"],agent:["Proje modu","code"],picture:["Görsel ekle","image"],
+  chat:["Assistant","bubble"],agent:["Coder","code"],picture:["Görsel ekle","image"],
   undo:["Geri al","undo"],backups:["Yedekler","cloud"],custom:["Özelleştir","grid"],
   settings:["Ayarlar","settings"],plan:["Plan yap","sun"],make:["Dosya oluştur","edit"],
   fix:[phone?"Kod yükle":"Projeyi incele","code"],prompt:["Kendi görevim","edit"]
@@ -446,7 +472,7 @@ on("settings",()=>{
   const parts=[node("p","Voxel · Qwen3.5 9B · Q4_K_M · "+state.status),
     node("p",(state.ctx||"—")+" token bağlam · "+(state.vision?"Görsel okuma açık":"Yalnızca metin")+(state.speed?" · Son hız "+state.speed+" token/sn":"")),
     btn("Baykuşu özelleştir",()=>$("custom").click())];
-  parts.push(btn("Bu cihazdan çık",()=>{locked();dialog.close()}));
+  parts.push(btn("Kablosuz aktarım",()=>$("wire").click()),btn("Bu cihazdan çık",()=>{locked();dialog.close()}));
   parts.push(btn("Projeleri yönet",projectList));
   modal("Ayarlar",...parts)
 });
@@ -454,14 +480,23 @@ on("help",()=>phone?modal("Telefon kılavuzu",node("p","Üst oka dokun, mevcut k
 
 ;
 (async()=>{
-  if(phone&&hash.has("v")&&(!key||pairing!==sessionStorage.getItem("voxelPair"))){
-    try{await pair(pairing)}catch(err){locked();toast(err.message)}
+  if(phone){
+    try{
+      const saved=JSON.parse(localStorage.getItem("voxelDevice"));
+      if(saved?.pairing&&saved.key){pairing=saved.pairing;key=saved.key}
+    }catch{}
+  }
+  $("forget").hidden=!key;
+  $("forget").onclick=()=>{locked();$("forget").hidden=true};
+  if(phone&&hash.has("v")&&hash.get("v")!==pairing){
+    try{await pair(hash.get("v"))}catch(err){toast(err.message)}
   }else if(key&&(!phone||pairing)){
     if(phone){$("login").hidden=false;$("linkState").textContent="Yeniden bağlanılıyor…"}
     sessionStorage.setItem("voxelSession",key);await refresh()
-  }
-  else locked();
-  const loop=async()=>{await refresh();setTimeout(loop,state?.active?550:1900)};
-  setTimeout(loop,800)
+  }else locked();
+  const loop=async()=>{await refresh();setTimeout(loop,state?.active?600:1900)};
+  setTimeout(loop,800);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  window.addEventListener("online",refresh);
+  window.addEventListener("pageshow",refresh);
 })();
-

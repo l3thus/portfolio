@@ -31,7 +31,9 @@ const VoxelLink=(()=>{
       client.on("connection",c=>accept?accept(c):c.close());
       client.on("error",()=>{clearTimeout(timeout);reject(error())});
       client.on("disconnected",()=>setTimeout(()=>{
-        if(gen===epoch&&client.disconnected&&!client.destroyed)client.reconnect();
+        if(gen===epoch&&client.disconnected&&!client.destroyed){
+          try{client.reconnect()}catch{client.destroy()}
+        }
       },1800));
     });
   }
@@ -128,10 +130,10 @@ const VoxelLink=(()=>{
       return await new Promise((resolve,reject)=>{
         pending.set(id,{resolve,reject});
         t=setTimeout(()=>{reject(error());close()},22000);
-        connection.send({id,route,payload,auth}).catch(reject);
+        connection.send({id,route,payload,auth}).catch(err=>{reject(err);if(connection===current)close()});
       });
     }finally{clearTimeout(t);pending.delete(id)}
   }
-  return {host,request,close};
+  return {host,request,close,alive:()=>!!peer&&!peer.destroyed};
 })();
 

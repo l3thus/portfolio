@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#090714">
-<link rel="stylesheet" href="/ai/style.css"><link rel="icon" href="/ai/logo.svg">
-<script defer src="/ai/gece.js"></script><script defer src="/ai/peerjs.min.js"></script><script defer src="/ai/baglanti.js"></script><script defer src="/ai/app.js"></script></head>
+<link rel="stylesheet" href="/ai/style.css?v=3"><link rel="icon" href="/ai/logo.svg">
+<script defer src="/ai/gece.js"></script><script defer src="/ai/peerjs.min.js"></script><script defer src="/ai/baglanti.js?v=3"></script><script defer src="/ai/app.js?v=3"></script><script defer src="/ai/aktar.js?v=3"></script></head>
 <body class="mobile"><canvas id="night" aria-hidden="true"></canvas>
 <div id="login" hidden><form id="pinForm" class="sheet">
 <h1>VOXEL</h1><div class="status"><i class="dot"></i><span id="linkState">Eşleştirme bekleniyor</span></div>
@@ -14,15 +14,15 @@
  /)   (\ 
   "   "  </pre>
 <h2>Bilgisayarına bağlan</h2>
-<p id="loginInfo">Bilgisayarda Voxel’i aç. Üst menüden Telefon’u seçip QR kodunu kameranla tara veya aşağıya bağlantı kodunu yapıştır.</p>
+<p id="loginInfo">İlk bağlantıda bilgisayardan Cihaz ekle’yi seç. QR kodunu tara veya kodu gir.</p>
 <input id="pin" type="password" autocomplete="off" spellcheck="false" maxlength="110" placeholder="Bağlantı kodu" aria-label="Bağlantı kodu">
-<button class="primary" id="pair">Bağlan</button><small>Yalnız kendi bilgisayarınla eşleştir.</small></form></div>
+<button class="primary" id="pair">Bağlan</button><button id="forget" type="button" hidden>Bu bilgisayarı unut</button></form></div>
 <div id="layout" hidden>
 <header class="dock" id="north">
 <button id="northTab" class="handle" aria-label="Üst menüyü göster" title="Üst menü">⌄</button>
 <nav><button id="home" title="Kısayollar"><img src="/ai/logo.svg" alt="" width="25">VOXEL</button>
 <button id="choose"><span data-i="folder"></span><span id="root">Atölye</span>⌄</button>
-<button id="list"><span data-i="files"></span>Dosyalar</button>
+<button id="wire"><span data-i="phone"></span>Aktar</button><button id="list"><span data-i="files"></span>Dosyalar</button>
 <button id="fresh"><span data-i="plus"></span>Yeni sohbet</button>
 <button id="undo"><span data-i="undo"></span>Geri al</button>
 <button id="backups"><span data-i="cloud"></span><span id="backupLabel">Yedekler</span></button>
@@ -40,7 +40,6 @@
   "   "  </span></button>
 <div id="rightWing" class="wing"></div>
 </div>
-<div id="clue">Kısayollar için baykuşun üzerine gel</div>
 </div>
 <section id="thread" hidden>
 <div class="threadTitle"><button id="back"><img src="/ai/logo.svg" alt="" width="31">VOXEL</button><span id="crumb"></span><span id="threadState"></span></div>
@@ -56,9 +55,8 @@
 <div id="clips"><button id="fileChip" hidden></button><button id="photoChip" hidden>Görsel ×</button></div>
 <div class="row"><button id="attach" title="Dosya ekle" aria-label="Dosya ekle" data-i="plus"></button>
 <textarea id="text" rows="1" placeholder="Voxel’e bir görev yaz…" aria-label="Mesaj" maxlength="6500"></textarea>
-<button id="mode" title="Sohbet veya proje modu"><span data-i="code" id="modeIcon"></span><span id="modeCaption">Proje</span></button>
+<button id="mode" title="Assistant / Coder"><span data-i="code" id="modeIcon"></span><span id="modeCaption">Assistant</span></button>
 <button class="primary" id="send" aria-label="Gönder" data-i="send"></button></div></div>
-<div class="fine" id="note"></div>
 </main>
 <footer class="dock" id="south">
 <button id="southTab" class="handle" aria-label="Alt menüyü göster" title="Alt menü">⌃</button>
